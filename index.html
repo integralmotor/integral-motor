@@ -74,6 +74,11 @@ a.btn{display:inline-block;font:inherit;padding:9px 12px;border-radius:8px;backg
 .znp{font-weight:900;font-size:21px;line-height:1;color:#fff;margin-right:6px;vertical-align:-2px}
 .zsg button{display:inline-flex;align-items:center;justify-content:center;gap:2px}.zsi{height:20px;width:auto;max-width:none;flex:none;margin-right:4px;filter:drop-shadow(0 1px 1px #0009)}
 .zsg button{white-space:nowrap}@media(max-width:640px){.zsg button{flex-direction:column;gap:3px;padding:6px 2px}.zsi{height:22px;margin:0}}
+.rcv{background:#fff;color:#111;border-radius:12px;padding:14px;text-align:left;margin-top:10px}.rch{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:800;color:#b4361c;border-bottom:2px solid #1f3fa0;padding-bottom:8px}.rch span:last-child{color:#111}
+.rcl{font-size:13px;color:#555;margin-top:12px;font-weight:700}.rcb{font-size:20px;font-weight:800}.rcb small{font-size:13px;color:#1f3fa0}.rcs{font-size:14px;color:#333}.rct{font-size:17px;font-weight:800;background:#f4f7ff;border:1.5px solid #1f3fa0;border-radius:8px;padding:8px 10px;margin-top:4px;text-transform:uppercase}
+.rcr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e3e8f1;font-size:15px}.rcr b{white-space:nowrap}.rctt{display:flex;justify-content:space-between;font-size:22px;font-weight:900;margin-top:8px}
+.rcbt{position:sticky;bottom:0;background:var(--card);padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);margin-top:10px;box-shadow:0 -10px 12px -8px #0008}
+#rcz{position:fixed;inset:0;z-index:70;background:#000e;overflow:auto;-webkit-overflow-scrolling:touch}#rcz>button{position:sticky;top:10px;left:10px;margin:10px;z-index:1;border-radius:12px;padding:10px 16px;font-weight:800;background:#fff;color:#111}#rcz div{padding:0 10px 30px}#rcz img{display:block;width:max(100%,1000px);max-width:none;background:#fff;border-radius:6px}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><div id="app"></div>
 <script>
 
@@ -1147,7 +1152,8 @@ function nLet(n){n=Math.floor(Math.abs(n));if(!n)return 'cero';
  const c3=x=>{if(x==100)return 'cien';const c=Math.floor(x/100),r=x%100;let s=C[c];if(r){s+=(s?' ':'')+(r<30?U[r]:D[Math.floor(r/10)]+(r%10?' y '+U[r%10]:''))}return s};
  const mm=Math.floor(n/1e6),th=Math.floor(n/1e3)%1000,r=n%1000;let o=[];
  if(mm)o.push(mm==1?'un millón':nLet(mm)+' millones');if(th)o.push(th==1?'mil':c3(th)+' mil');if(r)o.push(c3(r));return o.join(' ')}
-const nLetras=v=>{const p=Math.floor(v+1e-9),c=Math.round((v-p)*100);return (nLet(p)+' con '+String(c).padStart(2,'0')+'/100').replace(/^un /,'un ')};
+/* la suma solo con letras: «cincuenta mil pesos», «un millón de pesos», «… pesos con cincuenta centavos» */
+const nLetras=v=>{const p=Math.floor(v+1e-9),c=Math.round((v-p)*100);return (p==1?'un peso':nLet(p)+(p>=1e6&&p%1e6==0?' de pesos':' pesos'))+(c?' con '+nLet(c).replace(/ún$/,'uno').replace(/^un$/,'un')+(c==1?' centavo':' centavos'):'')};
 const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const fLarga=f=>{const [y,m,d]=String(f||today()).split('-');return (+d)+' de '+MESL[(+m)-1]+' de '+y};
 /* el próximo número: el guardado o el más alto que ya se usó, más uno (si nunca se hizo uno, sigue al talonario: 902) */
@@ -1176,7 +1182,7 @@ function rcDraw(x,D){const W=1100,F=(s,b,i)=>{x.font=`${i?'italic ':''}${b?'bold
  x.fillStyle=AZ;x.fillRect(30,198,1040,2.5);
  let y=236;x.fillStyle='#555';F(16);T('Recibí/mos de:',30,y);x.fillStyle='#111';F(17,1);const nw=Math.min(x.measureText(D.cli).width,700);T(fit(D.cli,700),150,y);if(D.cno){x.fillStyle=AZ;F(13,1);T(D.cno,160+nw,y)}dots(150,1070,y+8);
  y=272;x.fillStyle='#555';F(16);T('Domicilio:',30,y);x.fillStyle='#111';F(17,1);T(fit(D.dom||' ',870),118,y);dots(118,1070,y+8);
- y=296;x.fillStyle='#555';F(16);T('La suma de pesos',30,y+24);rr(172,y,898,38,6,'#f4f7ff',AZ);x.fillStyle='#111';let fs=16;F(fs,1);const L=D.letras.toUpperCase();while(x.measureText(L).width>870&&fs>10){fs-=.5;F(fs,1)}T(L,186,y+25);
+ y=296;x.fillStyle='#555';F(16);T('La suma de',30,y+24);rr(126,y,944,38,6,'#f4f7ff',AZ);x.fillStyle='#111';let fs=16;F(fs,1);const L=D.letras.toUpperCase();while(x.measureText(L).width>915&&fs>10){fs-=.5;F(fs,1)}T(L,140,y+25);
  /* presupuestos */
  let yl=356;x.fillStyle=AZ;x.fillRect(30,yl,400,28);x.fillStyle='#fff';F(13,1);T('Fecha',73,yl+19,'center');T('Presupuesto N°',221,yl+19,'center');T('Importe',378,yl+19,'center');yl+=28;
  D.Q.forEach(r=>{x.strokeStyle='#c9d2e3';x.lineWidth=1;x.strokeRect(30,yl,400,28);x.beginPath();x.moveTo(116,yl);x.lineTo(116,yl+28);x.moveTo(326,yl);x.lineTo(326,yl+28);x.stroke();x.fillStyle='#111';F(13.5);T(r.f,37,yl+19);T(fit(r.n,200),123,yl+19);F(13.5,1);T(fm(r.m),422,yl+19,'right');yl+=28});
@@ -1192,14 +1198,18 @@ async function rcImg(D){await loadIMC();const z=2,c0=document.createElement('can
 async function rcMake(id,i){const say=t=>{const z=$('#ec_msg')||$('#en_msg');if(z)z.textContent=t};const G=rcGroup(id,i);if(!G.length){say('Primero guardá la entrega.');return}
  const n=+G[0].x.rc||rcNext();say('Preparando el recibo…');try{const D=rcData(G,n),cv=await rcImg(D);say('');rcPrev(G,D,cv)}catch(x){console.log(x);say('No se pudo armar el recibo.')}}
 function rcMakeF(id,f){const q=rcQ(id);if(!q)return;let i=(q.pagos||[]).findIndex(x=>x.f==f&&!x.rc);if(i<0)i=(q.pagos||[]).length-1;rcMake(id,i)}
-function rcPrev(G,D,cv){rcCl();RCV={G,D,u:cv.toDataURL('image/jpeg',0.92),nw:!G[0].x.rc};const d=document.createElement('div');d.className='ov';d.id='rcpv';d.onclick=ev=>{if(ev.target===d)rcCl()};
- d.innerHTML=`<div class=card style="max-width:560px;margin:12px auto 0;padding:12px;text-align:center"><b style="font-size:17px">Así se va a ver el recibo</b>
- <div class=mu style="font-size:14px;margin-top:4px">N° ${rcNro(D.n)} · ${e(D.cli)}${RCV.nw?` · <button type=button class=fpx style="display:inline;margin:0;font-size:13px" onclick="rcNum()">cambiar número</button>`:' · ya hecho antes'}</div>
+function rcPrev(G,D,cv){rcCl();RCV={G,D,u:cv.toDataURL('image/jpeg',0.92),nw:!G[0].x.rc};const d=document.createElement('div');d.className='ov';d.id='rcpv';d.style.paddingBottom='0';d.onclick=ev=>{if(ev.target===d)rcCl()};
+ d.innerHTML=`<div class=card style="max-width:560px;margin:12px auto 0;padding:12px 12px 0"><b style="font-size:18px">Revisá el recibo antes de enviarlo</b>
+
+ <div class=mu style="font-size:14px;margin:4px 0 8px">Es el mismo que se envía · tocalo para verlo grande</div>
+ <img src="${RCV.u}" alt="Recibo" onclick="rcZoom()" style="display:block;width:100%;border-radius:8px;background:#fff;cursor:zoom-in">
+ <div class=mu style="font-size:14px;margin-top:10px">${RCV.nw?`<button type=button class=fpx style="display:inline;margin:0;font-size:13px" onclick="rcNum()">cambiar el número del recibo</button>`:`Este recibo ya se hizo antes (mismo número).`}</div>
  <div id=rcnw hidden style="margin-top:8px"><input id=rcni type=number inputmode=numeric value="${D.n}" style="width:140px;display:inline-block"> <button type=button class=prv style="padding:10px 14px;border-radius:10px" onclick="rcNumOk()">Usar este número</button></div>
- <img src="${RCV.u}" alt="Recibo" style="display:block;width:100%;max-height:calc(100vh - 230px);object-fit:contain;margin:10px auto;border-radius:8px;background:#fff">
- <div style="display:flex;gap:8px"><button type=button class=zbg style="flex:1;color:#000" onclick="rcSend()">📤 Enviar</button><button type=button class=prv style="flex:1;padding:12px;border-radius:12px" onclick="rcPrint()">🖨️ Imprimir</button></div>
- <button type=button class=prv style="width:100%;margin-top:8px;padding:10px;border-radius:12px" onclick="rcCl()">Cerrar</button><p id=rcmsg class=mu style="margin:6px 0 0;font-size:13px"></p></div>`;document.body.appendChild(d)}
-function rcCl(){const d=$('#rcpv');if(d)d.remove();RCV=null}
+ <div class=rcbt><div style="display:flex;gap:8px"><button type=button class=zbg style="flex:1;color:#000" onclick="rcSend()">📤 Enviar</button><button type=button class=prv style="flex:1;padding:12px;border-radius:12px" onclick="rcPrint()">🖨️ Imprimir</button></div>
+ <button type=button class=prv style="width:100%;margin-top:8px;padding:10px;border-radius:12px" onclick="rcCl()">Cerrar</button><p id=rcmsg class=mu style="margin:6px 0 0;font-size:13px"></p></div></div>`;document.body.appendChild(d)}
+/* el recibo en tamaño real, para mirarlo de cerca (se mueve con el dedo) */
+function rcZoom(){if(!RCV)return;const z=document.createElement('div');z.id='rcz';z.innerHTML=`<button type=button onclick="this.parentElement.remove()">✕ Cerrar</button><div><img src="${RCV.u}" alt="Recibo en grande"></div>`;document.body.appendChild(z)}
+function rcCl(){const d=$('#rcpv');if(d)d.remove();const z=$('#rcz');if(z)z.remove();RCV=null}
 function rcNum(){const w=$('#rcnw');if(w)w.hidden=!w.hidden}
 async function rcNumOk(){if(!RCV)return;const n=Math.round(+(($('#rcni')||{}).value)||0),m=$('#rcmsg');if(n<1){if(m)m.textContent='Poné un número válido.';return}
  if(P.some(q=>(q.pagos||[]).some(x=>+x.rc==n))){if(m)m.textContent='Ese número ya se usó en otro recibo.';return}
