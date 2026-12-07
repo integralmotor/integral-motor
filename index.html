@@ -179,6 +179,8 @@ body .zsg button.kt.on{background:color-mix(in srgb,#1f6e3a 40%,var(--cz))!impor
 @media(max-width:560px){.mk.rsec .r:not(.s):has(>.xdn){row-gap:5px}.mk.rsec .r:not(.s):has(>.xdn)>.xdn{grid-column:2/-1}.mk.rsec .r:not(.s):has(>.xdn)>:nth-child(3){grid-column:3;grid-row:2}.mk.rsec .r:not(.s):has(>.xdn)>:nth-child(4){grid-column:4;grid-row:2}.mk.rsec .r:not(.s):has(>.xdn)>:nth-child(5){grid-column:5;grid-row:2}}
 /* celu: listas desplegables que no se corten */
 @media(max-width:560px){.g:has(select[onchange^="egF.cat"]){grid-template-columns:1fr!important}.row:has(>select[onchange^="stf="])>select{min-width:0}.row:has(>select[onchange^="stf="])>select[onchange^="stf="]{flex:0 1 36%!important}.row:has(>select[onchange^="stf="])>select[onchange^="stc="]{flex:1 1 64%!important}}
+/* botón de la tarjeta de servicios (taller): naranja suave */
+button.tsbt{background:color-mix(in srgb,#e0603a 20%,var(--cz))!important;border:1.5px solid #e0603a!important;color:#ffb39b!important;box-shadow:none!important}
 /* CALMO-FIN */
 /* PCB-INI */
 /* ===== PC: menú fijo al costado + resumen al armar el presupuesto ===== */
@@ -1117,54 +1119,64 @@ async function ldI(u){if(IMC[u]&&IMC[u].complete)return IMC[u];const im=new Imag
 let TSM=null;
 function tsMot(){if(TSM)return TSM;const c=document.createElement('canvas');c.width=394;c.height=302;const g=c.getContext('2d');g.drawImage(IMC[BANR],37,63,394,302,0,0,394,302);g.globalCompositeOperation='destination-in';g.drawImage(IMC[MOTA],0,0);return TSM=c}
 /* cada cuántos km se cambia cada cosa: lo último elegido para ese ítem, si no, un valor típico; 0 = no lleva próximo cambio */
-const TSKM=[5000,10000,15000,20000,30000,40000,50000,60000,80000,100000];
+const TSKM=[5000,7500,10000,15000,20000,30000,40000,50000,60000,80000,100000];
 function tsDef(n){try{const v=localStorage.getItem(K+'ti_'+n);if(v!=null)return +v||0}catch(x){}const t=String(n).toLowerCase();
  if(/aceite de motor|filtro de aceite|cambio de aceite|service|servicio|filtro de (aire|combustible|nafta|gas ?oil|habit)/.test(t))return 10000;
  if(/distribuci|bomba de agua|termostato|correa|tensor|rodillo/.test(t))return 60000;if(/buj[ií]a/.test(t))return 15000;
  if(/refrigerante|aceite de caja|l[ií]quido de (frenos|direcci)/.test(t))return 40000;if(/pastilla|cinta|disco|campana/.test(t))return 30000;return 0}
+/* próximo service redondeado al mil más cercano (269.650 → 270.000) */
+const tsR=v=>Math.round(v/1000)*1000;
 function tsIt(){const q=cur;q.tsi=q.tsi||{};const X=(L,f)=>L.filter(f).flatMap(l=>l.g?l.g.map(g=>({...g})):[l]);return [...X(q.tm,tmU).map(l=>({k:String(l.n).trim(),t:String(l.n).trim()})),...X(q.tr,trU).map(l=>({k:String(l.n).trim(),t:tlRn(l)}))].map(o=>({...o,c:o.k in q.tsi?+q.tsi[o.k]||0:tsDef(o.k)}))}
-function tsData(){const q=cur,km=+q.km||0,I=tsIt(),G=[];[...new Set(I.map(o=>o.c))].sort((a,b)=>(a||1e9)-(b||1e9)).forEach(c=>G.push({c,km:c&&km?(km+c).toLocaleString('es-AR'):'',it:I.filter(o=>o.c==c).map(o=>o.t)}));
- const np=!!q.tsNp;return {np,veh:String(q.marca||'').trim(),pat:String(q.modelo||'').trim().toUpperCase(),fe:fd(q.fecha||today()),km:km?km.toLocaleString('es-AR'):'',G:np&&I.length?[{c:0,km:'',it:I.map(o=>o.t)}]:G}}
+function tsData(){const q=cur,km=+q.km||0,I=tsIt(),G=[];[...new Set(I.map(o=>o.c))].sort((a,b)=>(a||1e9)-(b||1e9)).forEach(c=>G.push({c,km:c&&km?tsR(km+c).toLocaleString('es-AR'):'',it:I.filter(o=>o.c==c).map(o=>o.t)}));
+ const np=!!q.tsNp,ac=I.find(o=>/^aceite\b/i.test(o.t)&&!/caja|direcci|diferencial|hidr|freno/i.test(o.t));return {np,it:I.map(o=>o.t),ace:ac?ac.t:'',veh:String(q.marca||'').trim(),pat:String(q.modelo||'').trim().toUpperCase(),fe:fd(q.fecha||today()),km:km?km.toLocaleString('es-AR'):'',G:np&&I.length?[{c:0,km:'',it:I.map(o=>o.t)}]:G}}
 function tsDraw(x,side,D){const W=190,H=380,F=(s,b,i)=>{x.font=`${i?'italic ':''}${b?'bold ':''}${s}px Arial,Helvetica,sans-serif`},ban=IMC[BANR];
  const fit=(t,w)=>{t=String(t);if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
  const sp=(t,cx,y,s)=>{const ws=[...t].map(ch=>x.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+s*(ws.length-1);let xx=cx-tw/2;x.textAlign='left';[...t].forEach((ch,i)=>{x.fillText(ch,xx,y);xx+=ws[i]+s})};
  const ctr=(t,y,s,b,i,mw)=>{F(s,b,i);while(mw&&x.measureText(t).width>mw&&s>5){s-=.2;F(s,b,i)}x.textAlign='center';x.fillText(t,W/2,y)};
  x.save();x.beginPath();x.rect(0,0,W,H);x.clip();x.textBaseline='alphabetic';
  if(side=='f'){
-  /* fondo con el mismo degradé que el reverso; los datos van en recuadros blancos */
-  {const g=x.createLinearGradient(0,0,0,H);[[0,'#bdbebe'],[22,'#bdbebe'],[81,'#6fc3d3'],[150,'#3277b4'],[230,'#1d4b9f'],[300,'#13307a'],[380,'#0d2160']].forEach(([p,c])=>g.addColorStop(p/H,c));x.fillStyle=g;x.fillRect(0,0,W,H)}x.drawImage(ban,440,0,858,266,0,21.9,W,58.9);
-  x.fillStyle='#b4361c';x.fillRect(0,80.6,W,16);x.fillStyle='#fff';F(9,1);sp('CONTROL DE SERVICIOS',W/2,91.8,.8);
-  x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(6,101,178,54,6):x.rect(6,101,178,54);x.fill();x.fillStyle='#000';x.textAlign='left';
-  const lab=(t,v,xx,y)=>{F(6.8,1,1);x.fillText(t,xx,y);xx+=x.measureText(t).width+3;F(9.6,1);const vv=fit(v,180-xx);x.fillText(vv,xx,y);return xx+x.measureText(vv).width};
-  const sep=y=>{x.fillStyle='#e0e4ea';x.fillRect(10,y,170,1);x.fillStyle='#000'};
-  lab('VEHÍCULO:',D.veh,10,112);lab('PATENTE:',D.pat,10,125.5);sep(130);
-  let xe=lab('FECHA:',D.fe,10,143.5);if(D.km){F(9.6,1);x.fillText('·',xe+3,143.5);lab('KM:',D.km,xe+9,143.5)}
-  /* servicio realizado | próximo servicio: un recuadro por cada próximo cambio */
-  F(7.4,1,1);[['SERVICIO REALIZADO',12,'left']].concat(D.np?[]:[['PRÓXIMO SERVICIO',178,'right']]).forEach(([t,xx,al])=>{x.textAlign=al;const w=x.measureText(t).width,x0=al=='left'?xx:xx-w;x.fillStyle='#b4361c';x.beginPath();x.roundRect?x.roundRect(x0-4,156.6,w+8,10,5):x.rect(x0-4,156.6,w+8,10);x.fill();x.fillStyle='#fff';x.fillText(t,xx,164)});x.textAlign='left';
-  const G=D.G.length?D.G:[{c:0,km:'',it:['']}],X0=10.9,BW=168.2,XR=D.np?X0+BW:121,Y0=168,YM=372,GP=4;let fs=D.np?10.5:8.6;
-  const MW=()=>XR-17-fs*1.05-3,wrap=t=>{F(fs);const w=String(t).split(' '),L=[];let c='';w.forEach(p=>{const z=c?c+' '+p:p;if(x.measureText(z).width>MW()&&c){L.push(c);c=p}else c=z});L.push(c);return L},
-   LN=g=>g.it.flatMap(t=>wrap(t).map((l,k)=>({l,f:!k}))),bh=g=>Math.max(LN(g).length*fs*(D.np?1.5:1.3)+(D.np?10:6),g.c?(fs>7?38:31):14),tot=()=>G.reduce((a,g)=>a+bh(g)+GP,-GP);
-  while(tot()>YM-Y0&&fs>4.2)fs-=.2;let y=Y0;const s2=Math.min(1,(YM-Y0)/tot());
-  G.forEach(g=>{const h=bh(g)*s2,L=LN(g);x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(X0,y,BW,h,6):x.rect(X0,y,BW,h);x.fill();x.strokeStyle='#b4361c';x.lineWidth=1.6;x.beginPath();x.roundRect?x.roundRect(X0,y,BW,h,6):x.rect(X0,y,BW,h);x.stroke();if(!D.np){x.beginPath();x.moveTo(XR,y);x.lineTo(XR,y+h);x.stroke()}
-   const lh=fs*(D.np?1.5:1.3)*s2,ty=y+(h-L.length*lh)/2+lh*0.76;L.forEach((o,k)=>{if(!o.l)return;const yy=ty+k*lh;if(o.f){x.save();x.strokeStyle='#000';x.lineWidth=fs*0.16;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(15+fs*.08,yy-fs*.38);x.lineTo(15+fs*.3,yy-fs*.12);x.lineTo(15+fs*.72,yy-fs*.68);x.stroke();x.restore()}
-    F(fs);x.fillStyle='#000';x.textAlign='left';x.fillText(fit(o.l,MW()),15+fs*1.05,yy)});
-   const cx=(XR+X0+BW)/2,cy=y+h/2;x.textAlign='center';
-   if(D.np){}else if(!g.c){x.fillStyle='#000';F(10,1);x.fillText('—',cx,cy+3)}
-   else{const big=g.km||g.c.toLocaleString('es-AR'),q=Math.min(1,h/38);x.fillStyle='#b4361c';F(6*q,1);sp(g.km?'A LOS':'CADA',cx,cy-7.5*q,.3);x.fillStyle='#000';let b=14*q;F(b,1);while(x.measureText(big).width>52&&b>7){b-=.3;F(b,1)}x.textAlign='center';x.fillText(big,cx,cy+5*q);F(7*q,1);x.fillText('km',cx,cy+13.5*q)}
-   x.textAlign='left';y+=h+GP*s2});
+  /* estilo tarjeta de service: franja oscura con logo y teléfonos, datos en dos columnas, trabajos, aceite aparte y el próximo service en un recuadro */
+  const LBL=(t,xx,y)=>{F(5.8,1);x.fillStyle='#5f6670';x.textAlign='left';let z=xx;[...t].forEach(ch=>{x.fillText(ch,z,y);z+=x.measureText(ch).width+.45})};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#15181c';x.fillRect(0,0,W,92);x.fillStyle='#b4361c';x.fillRect(0,92,W,3);
+  {const lg=IMC[LTD];if(lg&&lg.naturalWidth)x.drawImage(lg,20,33,150,150*lg.naturalHeight/lg.naturalWidth)}
+  x.fillStyle='#ff8a6b';F(6.8,1);sp('TARJETA DE SERVICE',W/2,76.5,.9);x.fillStyle='#d4d7dc';F(7.2);x.textAlign='center';x.fillText('0260 - 4688644  ·  0260 - 4017748',W/2,87);
+  const C1=12,C2=102,BW=166;
+  LBL('VEHÍCULO',C1,106);LBL('PATENTE',C2,106);F(9.5,1);x.fillStyle='#15181c';x.textAlign='left';x.fillText(fit(D.veh||'—',86),C1,117);
+  if(D.pat){F(9,1);const pt=fit(D.pat,68),pw=x.measureText(pt).width;x.strokeStyle='#15181c';x.lineWidth=.8;x.beginPath();x.roundRect?x.roundRect(C2,109,pw+8,11,2):x.rect(C2,109,pw+8,11);x.stroke();x.fillText(pt,C2+4,117.6)}else x.fillText('—',C2,117);
+  LBL('FECHA',C1,130);F(9.5,1);x.fillStyle='#15181c';x.fillText(D.fe,C1,141);
+  if(D.km){LBL('KILOMETRAJE',C2,130);F(9.5,1);x.fillStyle='#b4361c';x.fillText(fit(D.km+' km',BW+C1-C2),C2,141)}
+  x.fillStyle='#d4d7dc';x.fillRect(C1,148,BW,.8);LBL('TRABAJOS REALIZADOS',C1,157);
+  /* próximo service: el primero grande (con lo que lleva), los demás en renglones más chicos */
+  const val=g=>g.km?g.km+' km':'cada '+g.c.toLocaleString('es-AR')+' km';
+  const nom=g=>{const t=g.it.map(z=>String(z).replace(/\s*·.*$/,'').replace(/\s+x\d+$/,'').replace(/^cambio de /i,'')),a=t.some(z=>/aceite/i.test(z)),f=t.some(z=>/filtro/i.test(z));if(a&&f)return 'Aceite y filtros';if(a)return 'Cambio de aceite';if(t.length>1&&t.every(z=>/filtro/i.test(z)))return 'Filtros';const j=t.map((z,k)=>k?z.charAt(0).toLowerCase()+z.slice(1):z).join(', ');return j.charAt(0).toUpperCase()+j.slice(1)};
+  const GG=D.np?[]:D.G.filter(g=>g.c),RS=GG.slice(1,5),boxH=GG.length?31+RS.length*12:0,ace=D.ace,pill=ace?22:0,its=(D.it||[]).filter(t=>t!==ace);
+  const FOOT=360,y0=161,yB=FOOT-6-(boxH?boxH+6:0)-(pill?pill+5:0);
+  let fs=D.np?11.5:10;const wrap=t=>{F(fs,0);const w=String(t).split(' '),L=[];let c='';w.forEach(p=>{const z=c?c+' '+p:p;if(x.measureText(z).width>BW-12&&c){L.push(c);c=p}else c=z});L.push(c);return L},
+   LS=()=>its.flatMap(t=>wrap(t).map((l,k)=>({l,f:!k}))),lh=()=>fs*1.32;
+  while(LS().length*lh()>yB-y0&&fs>5)fs-=.2;
+  let y=y0;LS().forEach(o=>{const yy=y+fs*.85;if(o.f){x.save();x.strokeStyle='#1f6e3a';x.lineWidth=fs*.16;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(C1+fs*.08,yy-fs*.38);x.lineTo(C1+fs*.3,yy-fs*.12);x.lineTo(C1+fs*.72,yy-fs*.68);x.stroke();x.restore()}
+   F(fs,0);x.fillStyle='#15181c';x.textAlign='left';x.fillText(fit(o.l,BW-12),C1+fs*1.05,yy);y+=lh()});
+  y+=5;
+  if(pill){x.fillStyle='#f1f2f4';x.beginPath();x.roundRect?x.roundRect(C1,y,BW,pill,4):x.rect(C1,y,BW,pill);x.fill();LBL('ACEITE',C1+5,y+8.2);F(7.6,1);x.fillStyle='#15181c';x.textAlign='left';
+   const at=ace.replace(/^aceite\s+(de motor\s+)?/i,'')||ace;x.fillText(fit(at,BW-10),C1+5,y+17.5);y+=pill+5}
+  if(boxH){x.strokeStyle='#b4361c';x.lineWidth=1.1;x.beginPath();x.roundRect?x.roundRect(C1,y,BW,boxH,5):x.rect(C1,y,BW,boxH);x.stroke();
+   const m=GG[0];x.textAlign='left';F(7.4,1);x.fillStyle='#b4361c';x.fillText('PRÓXIMO SERVICE',C1+6,y+12.5);x.textAlign='right';x.fillStyle='#15181c';let b=13;F(b,1);while(x.measureText(val(m)).width>78&&b>7){b-=.3;F(b,1)}x.fillText(val(m),C1+BW-6,y+14);
+   x.textAlign='left';F(6.4,1);x.fillStyle='#3a4048';x.fillText(fit(nom(m),BW-12),C1+6,y+23.5);
+   RS.forEach((g,k)=>{const yy=y+31+k*12;x.fillStyle='#e3e5e8';x.fillRect(C1+6,yy-4,BW-12,.7);F(9,1);const v=val(g),vw=x.measureText(v).width;x.fillStyle='#15181c';x.textAlign='right';x.fillText(v,C1+BW-6,yy+5.5);x.textAlign='left';F(6.6,1);x.fillStyle='#3a4048';x.fillText(fit(nom(g),BW-18-vw),C1+6,yy+5)})}
+  x.fillStyle='#e3e5e8';x.fillRect(C1,FOOT,BW,.7);F(5.8);x.fillStyle='#5f6670';x.textAlign='left';x.fillText('Corrientes 2455 · San Rafael',C1,FOOT+10);x.textAlign='right';x.fillText('Gracias por su confianza',C1+BW,FOOT+10);x.textAlign='left';
  }else{
-  const g=x.createLinearGradient(0,0,0,H);[[0,'#bdbebe'],[71.5,'#bdbebe'],[134,'#4d9aba'],[205,'#3277b4'],[262,'#1d4b9f'],[320,'#13307a'],[380,'#0d2160']].forEach(([p,c])=>g.addColorStop(p/H,c));x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.drawImage(ban,440,0,858,285,0,71.2,W,63.1);
-  x.fillStyle='#050a14';ctr('Rectificación y Repuestos de Motores',51,10,1,0,184);ctr('Diesel y Nafteros - Línea Pesada',64,10,1,0,184);
-  ctr('De Daniel Alberto Calluela',152,13.5,1,0,184);
-  x.globalAlpha=.3;x.drawImage(tsMot(),10,160,170,130);x.globalAlpha=1;
+  x.fillStyle='#eef0f2';x.fillRect(0,0,W,H);x.fillStyle='#15181c';x.fillRect(0,0,W,138);x.fillStyle='#b4361c';x.fillRect(0,138,W,3);
+  x.fillStyle='#c7ccd4';ctr('Rectificación y Repuestos de Motores',47,9.5,1,0,180);ctr('Diesel y Nafteros - Línea Pesada',59,9.5,1,0,180);
+  {const lg=IMC[LTD];if(lg&&lg.naturalWidth)x.drawImage(lg,13,68,164,164*lg.naturalHeight/lg.naturalWidth)}
+  x.fillStyle='#fff';ctr('De Daniel Alberto Calluela',126,12.5,1,0,180);
+  x.drawImage(tsMot(),22,149,146,112);
   const ic={pin:'M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z',wa:'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.44-5.03c0-5.21 4.24-9.45 9.46-9.45 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.45 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.05.68C5.78.68.68 5.78.67 12.05c0 2 .52 3.96 1.52 5.68L.57 23.32l5.73-1.5a11.33 11.33 0 0 0 5.74 1.46h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.89-3.33-8.04z',mail:'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 7l9 6 9-6'};
-  const row=(t,y,k)=>{F(12);x.fillStyle='#fff';const tw=x.measureText(t).width,iw=k?15:0,sx=W/2-(tw+iw)/2;x.textAlign='left';x.fillText(t,sx+iw,y);
-   if(k){x.save();x.translate(sx,y-10);x.scale(12/24,12/24);const p=new Path2D(ic[k]);if(k=='wa'){x.fillStyle='#25d366';x.fill(p)}else{x.strokeStyle='#fff';x.lineWidth=2;x.lineJoin='round';x.stroke(p);if(k=='pin'){x.beginPath();x.arc(12,10,2.5,0,7);x.stroke()}}x.restore()}};
-  row('Corrientes 2455',270,'pin');row('5601 San Rafael, Mza.',287);row('Cel. 0260 - 4688644',312,'wa');row('0260 - 4017748',328);row('integralmotor@yahoo.com.ar',353,'mail');
+  const row=(t,y,k)=>{F(11.5);x.fillStyle='#15181c';const tw=x.measureText(t).width,iw=k?15:0,sx=W/2-(tw+iw)/2;x.textAlign='left';x.fillText(t,sx+iw,y);
+   if(k){x.save();x.translate(sx,y-10);x.scale(12/24,12/24);const p=new Path2D(ic[k]);if(k=='wa'){x.fillStyle='#1f9d55';x.fill(p)}else{x.strokeStyle='#b4361c';x.lineWidth=2;x.lineJoin='round';x.stroke(p);if(k=='pin'){x.beginPath();x.arc(12,10,2.5,0,7);x.stroke()}}x.restore()}};
+  row('Corrientes 2455',279,'pin');row('5601 San Rafael, Mza.',294);row('Cel. 0260 - 4688644',317,'wa');row('0260 - 4017748',332);row('integralmotor@yahoo.com.ar',355,'mail');
  }
  /* lugar para agujerear (no va en la foto) */
- if(!D.foto){x.setLineDash([2,1.6]);x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=.5;x.beginPath();x.arc(W/2,19,10,0,7);x.stroke();x.setLineDash([])}
+ if(!D.foto){x.setLineDash([2,1.6]);x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=.6;x.beginPath();x.arc(W/2,19,10,0,7);x.stroke();x.setLineDash([])}
  x.restore()}
 /* hoja A4 con la tarjeta a tamaño real (50 x 100 mm) en el centro y marcas de corte; frente y reverso quedan en el mismo lugar para imprimir doble faz */
 const TSX=80,TSY=98.5;
@@ -1173,8 +1185,8 @@ function tsPage(side,D){const pm=300/25.4,c=document.createElement('canvas');c.w
  const k=pm*50/190;x.setTransform(k,0,0,k,TSX*pm,TSY*pm);tsDraw(x,side,D);x.setTransform(1,0,0,1,0,0);x.strokeStyle='#888';x.lineWidth=.2*pm;tsMk((a,b,c2,d)=>{x.beginPath();x.moveTo(a*pm,b*pm);x.lineTo(c2*pm,d*pm);x.stroke()});return c}
 function tsKm(k,v){cur.tsi=cur.tsi||{};cur.tsi[k]=+v||0;try{localStorage.setItem(K+'ti_'+k,String(+v||0))}catch(x){}tsPrev()}
 function tsLst(){const I=tsIt(),km=+cur.km||0;if(!I.length)return '<p class=mu style="margin:6px 0">Tildá en el presupuesto los trabajos y repuestos que se hicieron.</p>';
- return I.map(o=>`<div class=tsr><span>${e(o.t)}</span><select onchange="tsKm(${e(JSON.stringify(o.k))},this.value);this.nextElementSibling.textContent=+this.value&&${km}?'→ '+(${km}+(+this.value)).toLocaleString('es-AR')+' km':''"><option value=0${o.c?'':' selected'}>No lleva</option>${TSKM.map(v=>`<option value=${v}${v==o.c?' selected':''}>cada ${v.toLocaleString('es-AR')} km</option>`).join('')}</select><small class=mu>${o.c&&km?'→ '+(km+o.c).toLocaleString('es-AR')+' km':''}</small></div>`).join('')}
-async function tarjeta(){await loadIMC();await ldI(MOTA);const q=cur;
+ return I.map(o=>`<div class=tsr><span>${e(o.t)}</span><select onchange="tsKm(${e(JSON.stringify(o.k))},this.value);this.nextElementSibling.textContent=+this.value&&${km}?'→ '+tsR(${km}+(+this.value)).toLocaleString('es-AR')+' km':''"><option value=0${o.c?'':' selected'}>No lleva</option>${TSKM.map(v=>`<option value=${v}${v==o.c?' selected':''}>cada ${v.toLocaleString('es-AR')} km</option>`).join('')}</select><small class=mu>${o.c&&km?'→ '+tsR(km+o.c).toLocaleString('es-AR')+' km':''}</small></div>`).join('')}
+async function tarjeta(){await loadIMC();await ldI(MOTA);await ldI(LTD);const q=cur;
  const o=document.createElement('div');o.className='ov';o.id='tsv';
  o.innerHTML=`<div class=tsw><div class="row tsh"><button class=tsbk onclick="tsX()">← Volver</button><b style="font-size:17px">Tarjeta de servicios</b><button onclick="tsX()" aria-label="Cerrar">✕</button></div>
  <label class=chk style="margin:10px 0 0;font-weight:700"><input type=checkbox ${q.tsNp?'':'checked'} onchange="cur.tsNp=!this.checked;$('#tspx').style.display=this.checked?'':'none';tsPrev()">Mostrar el próximo servicio en la tarjeta</label><div class=card id=tspx style="margin-top:8px${q.tsNp?';display:none':''}"><b>Próximo servicio de cada cosa</b>${+q.km?'':'<div class=mu style="font-size:12px;margin-top:4px">Cargá los km actuales en el presupuesto para que la tarjeta diga a cuántos km va cada cambio.</div>'}<div style="margin-top:6px">${tsLst()}</div><div class=mu style="font-size:12px;margin-top:6px">Lo que va a los mismos km sale junto en un recuadro. La app recuerda lo que elegís para la próxima.</div></div>
