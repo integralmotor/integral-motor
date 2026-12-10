@@ -2098,7 +2098,7 @@ async function waPdf(){try{await loadIMC()}catch(x){}const m=$('#msg');m.classNa
  const nm='presupuesto-'+(cur&&cur.tipo=='t'?'T-':'R-')+pad(nu)+'-'+((cur.cliente||'cliente').trim().replace(/[^A-Za-z0-9 ]/g,'').replace(/\s+/g,'-')||'cliente')+'-'+(cur.fecha||today())+'.pdf';
  let buf;try{buf=pdfDoc().output('arraybuffer')}catch(x){m.className='dc';m.textContent='No se pudo armar el PDF.';return}
  try{const f=new File([buf],nm,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Presupuesto Integral Motor'});m.textContent='Elegí WhatsApp y el contacto para enviarlo.';return}}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:(cur.cliente||'').trim()?'Presupuesto de '+cur.cliente.trim():'Presupuesto Integral Motor'});m.textContent='Elegí WhatsApp y el contacto para enviarlo.';return}}
  catch(x){if(x&&x.name=='AbortError'){m.textContent='Envío cancelado.';return}}
  const ok=await bajar(nm,buf.slice(0));
  if(ok)m.innerHTML='PDF listo. <a href="'+waUrl(1)+'" target="_blank" rel="noopener">Abrir WhatsApp</a> y adjuntalo en el chat.'}
