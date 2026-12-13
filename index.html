@@ -193,6 +193,7 @@ button.pri.svok,button.sv.svok{background:color-mix(in srgb,#25d366 17%,var(--cz
 .tsmd,.tsch{display:flex;gap:6px;margin-top:8px}.tsmd button,.tsch button{flex:1;margin:0;min-height:0;padding:9px 6px;border-radius:10px;font-weight:800;font-size:14px;background:#1f2328;border:1.5px solid #3a4048;color:#cfd3d8}
 .tsmd button.on,.tsch button.on{background:#353b43;border-color:#e6e8eb;color:#fff}
 .tsur{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #c9502f;background:color-mix(in srgb,#b4361c 18%,#1a1d21)}.tsur span{font-weight:800;color:#ffb39b}.tsur b{font-size:20px;color:#fff}
+.tsxr{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:8px 0;border-top:1px solid #2a2e35}.tsxr span{font-weight:700}.tsxr select{width:170px;margin:0}.tsxr input{grid-column:1/-1;margin:0}.tsxr small{grid-column:2;text-align:right}
 /* CALMO-FIN */
 /* PCB-INI */
 /* ===== PC: menú fijo al costado + resumen al armar el presupuesto ===== */
@@ -1140,7 +1141,7 @@ function tsDef(n){try{const v=localStorage.getItem(K+'ti_'+n);if(v!=null)return 
 const tsR=v=>Math.round(v/1000)*1000;
 function tsIt(){const q=cur;q.tsi=q.tsi||{};const X=(L,f)=>L.filter(f).flatMap(l=>l.g?l.g.map(g=>({...g})):[l]);return [...X(q.tm,tmU).map(l=>({k:String(l.n).trim(),t:String(l.n).trim()})),...X(q.tr,trU).map(l=>({k:String(l.n).trim(),t:tlRn(l)}))].map(o=>({...o,c:o.k in q.tsi?+q.tsi[o.k]||0:tsDef(o.k)}))}
 function tsData(){const q=cur,km=+q.km||0,I=tsIt(),G=[];[...new Set(I.map(o=>o.c))].sort((a,b)=>(a||1e9)-(b||1e9)).forEach(c=>G.push({c,km:c&&km?tsR(km+c).toLocaleString('es-AR'):'',it:I.filter(o=>o.c==c).map(o=>o.t)}));
- const np=!!q.tsNp,U=+q.tsU||0;if(U&&!np&&I.length){G.length=0;G.push({c:U,km:km?tsR(km+U).toLocaleString('es-AR'):'',it:I.map(o=>o.t)})}const ac=I.find(o=>/^aceite\b/i.test(o.t)&&!/caja|direcci|diferencial|hidr|freno/i.test(o.t));return {np,uni:!!U,it:I.map(o=>o.t),ace:ac?ac.t:'',veh:String(q.marca||'').trim(),pat:String(q.modelo||'').trim().toUpperCase(),fe:fd(q.fecha||today()),km:km?km.toLocaleString('es-AR'):'',G:np&&I.length?[{c:0,km:'',it:I.map(o=>o.t)}]:G}}
+ const np=!!q.tsNp,U=+q.tsU||0;if(U&&!np&&I.length){G.length=0;G.push({c:U,km:km?tsR(km+U).toLocaleString('es-AR'):'',it:I.map(o=>o.t)});const X=q.tsX||{};TSXC.filter(([k])=>+X[k]>0).map(([k,t])=>({c:+X[k],km:km?tsR(km+(+X[k])).toLocaleString('es-AR'):'',it:[t]})).sort((a,b)=>a.c-b.c).forEach(g=>G.push(g))}const ac=I.find(o=>/^aceite\b/i.test(o.t)&&!/caja|direcci|diferencial|hidr|freno/i.test(o.t));return {np,uni:!!U,it:I.map(o=>o.t),ace:ac?ac.t:'',veh:String(q.marca||'').trim(),pat:String(q.modelo||'').trim().toUpperCase(),fe:fd(q.fecha||today()),km:km?km.toLocaleString('es-AR'):'',G:np&&I.length?[{c:0,km:'',it:I.map(o=>o.t)}]:G}}
 function tsDraw(x,side,D){const W=190,H=380,F=(s,b,i)=>{x.font=`${i?'italic ':''}${b?'bold ':''}${s}px Arial,Helvetica,sans-serif`},ban=IMC[BANR];
  const fit=(t,w)=>{t=String(t);if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
  const sp=(t,cx,y,s)=>{const ws=[...t].map(ch=>x.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+s*(ws.length-1);let xx=cx-tw/2;x.textAlign='left';[...t].forEach((ch,i)=>{x.fillText(ch,xx,y);xx+=ws[i]+s})};
@@ -1163,7 +1164,7 @@ function tsDraw(x,side,D){const W=190,H=380,F=(s,b,i)=>{x.font=`${i?'italic ':''
   /* próximo service: el primero grande (con lo que lleva), los demás en renglones más chicos */
   const val=g=>g.km?g.km+' km':'cada '+g.c.toLocaleString('es-AR')+' km';
   const nom=g=>{const t=g.it.map(z=>String(z).replace(/\s*·.*$/,'').replace(/\s+x\d+$/,'').replace(/^cambio de /i,'')),a=t.some(z=>/aceite/i.test(z)),f=t.some(z=>/filtro/i.test(z));if(a&&f)return 'Aceite y filtros';if(a)return 'Cambio de aceite';if(t.length>1&&t.every(z=>/filtro/i.test(z)))return 'Filtros';const j=t.map((z,k)=>k?z.charAt(0).toLowerCase()+z.slice(1):z).join(', ');return j.charAt(0).toUpperCase()+j.slice(1)};
-  const UNI=!!D.uni,GG=D.np?[]:D.G.filter(g=>g.c),RS=UNI?[]:GG.slice(1,5),boxH=GG.length?(UNI?22:31+RS.length*12):0;
+  const UNI=!!D.uni,GG=D.np?[]:D.G.filter(g=>g.c),RS=GG.slice(1,UNI?6:5),R0=UNI?22:31,boxH=GG.length?R0+RS.length*12+(UNI&&RS.length?3:0):0;
   /* lista: sin litros; el aceite lleva su tipo debajo; todos los filtros juntos en un renglón con su cuadro */
   const cl=t=>String(t).replace(/\s*·.*$/,'').replace(/\s+x\d+$/,'').trim(),cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
   const ace=D.ace,aceT=ace?cl(ace).replace(/^aceite\s+(de motor\s*)?/i,'').trim():'';let oil=null;const fil=[],rest=[],seen=new Set();
@@ -1186,7 +1187,7 @@ function tsDraw(x,side,D){const W=190,H=380,F=(s,b,i)=>{x.font=`${i?'italic ':''
   if(boxH){x.strokeStyle='#b4361c';x.lineWidth=1.1;RR(C1,y,BW,boxH,5);x.stroke();
    const m=GG[0];x.textAlign='left';F(7.4,1);x.fillStyle='#b4361c';x.fillText('PRÓXIMO SERVICE',C1+6,y+(UNI?13.8:12.5));x.textAlign='right';x.fillStyle='#15181c';let b=13;F(b,1);while(x.measureText(val(m)).width>78&&b>7){b-=.3;F(b,1)}x.fillText(val(m),C1+BW-6,y+(UNI?15.6:14));
    x.textAlign='left';if(!UNI){F(6.4,1);x.fillStyle='#3a4048';x.fillText(fit(nom(m),BW-12),C1+6,y+23.5)}
-   RS.forEach((g,k)=>{const yy=y+31+k*12;x.fillStyle='#e3e5e8';x.fillRect(C1+6,yy-4,BW-12,.7);F(9,1);const v=val(g),vw=x.measureText(v).width;x.fillStyle='#15181c';x.textAlign='right';x.fillText(v,C1+BW-6,yy+5.5);x.textAlign='left';F(6.6,1);x.fillStyle='#3a4048';x.fillText(fit(nom(g),BW-18-vw),C1+6,yy+5)})}
+   RS.forEach((g,k)=>{const yy=y+R0+k*12+(UNI?2:0);x.fillStyle='#e3e5e8';x.fillRect(C1+6,yy-4,BW-12,.7);F(9,1);const v=val(g),vw=x.measureText(v).width;x.fillStyle='#15181c';x.textAlign='right';x.fillText(v,C1+BW-6,yy+5.5);x.textAlign='left';F(6.6,1);x.fillStyle='#3a4048';x.fillText(fit(nom(g),BW-18-vw),C1+6,yy+5)})}
   x.fillStyle='#e3e5e8';x.fillRect(C1,FOOT,BW,.7);F(5.8);x.fillStyle='#5f6670';x.textAlign='left';x.fillText('Corrientes 2455 · San Rafael',C1,FOOT+10);x.textAlign='right';x.fillText('Gracias por su confianza',C1+BW,FOOT+10);x.textAlign='left';
  }else{
   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#b4361c';x.fillRect(10,138,W-20,1.2);
@@ -1212,7 +1213,11 @@ function tsBd(){const q=cur,U=+q.tsU||0,km=+q.km||0,b=$('#tsbd');if(!b)return;['
  if(!U){b.innerHTML=`<div style="margin-top:6px">${tsLst()}</div><div class=mu style="font-size:12px;margin-top:6px">Lo que va a los mismos km sale junto en un recuadro. La app recuerda lo que elegís para la próxima.</div>`;return}
  const ot=![5000,7500,10000].includes(U);b.innerHTML=`<div class=tsch>${[5000,7500,10000].map(v=>`<button type=button class="${v==U?'on':''}" onclick="tsUSet(${v})">${v.toLocaleString('es-AR')}</button>`).join('')}<button type=button class="${ot?'on':''}" onclick="const i=$('#tsuo');i.style.display='';i.focus()">Otro</button></div>
  <input id=tsuo type=number inputmode=numeric placeholder="Cada cuántos km" value="${ot?U:''}" style="margin-top:8px;width:100%${ot?'':';display:none'}" onchange="tsUSet(this.value)">
- ${km?`<div class=tsur><span>Próximo service</span><b>${tsR(km+U).toLocaleString('es-AR')} km</b></div><div class=mu style="font-size:12px;margin-top:6px">${km.toLocaleString('es-AR')} km de hoy + ${U.toLocaleString('es-AR')}, redondeado. La app recuerda lo que elegís.</div>`:''}`}
+ ${km?`<div class=tsur><span>Próximo service</span><b>${tsR(km+U).toLocaleString('es-AR')} km</b></div><div class=mu style="font-size:12px;margin-top:6px">${km.toLocaleString('es-AR')} km de hoy + ${U.toLocaleString('es-AR')}, redondeado. La app recuerda lo que elegís.</div>`:''}${tsXH()}`}
+const TSXC=[['dist','Distribución'],['fil','Filtros'],['buj','Bujías y cables'],['ali','Alineación y balanceo'],['rot','Rotación']],TSXV=[10000,20000,30000,40000,60000,80000,100000];let TSXO='';
+function tsXH(){const q=cur,km=+q.km||0,X=q.tsX||{};return `<div style="margin-top:14px"><b>Aparte, si hace falta</b><div class=mu style="font-size:12px;margin:2px 0 4px">Elegí un kilometraje distinto solo para lo que lo necesite.</div>${TSXC.map(([k,t])=>{const v=+X[k]||0,ot=!!v&&!TSXV.includes(v);
+ return `<div class=tsxr><span>${t}</span><select onchange="tsXSet('${k}',this.value)"><option value=0${v||TSXO==k?'':' selected'}>Igual que el service</option>${TSXV.map(n=>`<option value=${n}${n==v&&TSXO!=k?' selected':''}>cada ${n.toLocaleString('es-AR')} km</option>`).join('')}<option value=o${ot||TSXO==k?' selected':''}>Otro…</option></select>${ot||TSXO==k?`<input id=tsxo_${k} type=number inputmode=numeric placeholder="Cada cuántos km" value="${ot?v:''}" onchange="tsXSet('${k}',this.value)">`:''}<small class=mu>${v&&km?'→ '+tsR(km+v).toLocaleString('es-AR')+' km':''}</small></div>`}).join('')}</div>`}
+function tsXSet(k,v){if(v==='o'){TSXO=k;tsBd();setTimeout(()=>{const i=$('#tsxo_'+k);if(i)i.focus()},30);return}TSXO='';cur.tsX=cur.tsX||{};cur.tsX[k]=Math.max(0,Math.round(+v||0));tsBd();tsPrev()}
 function tsMode(m){let u=0;if(m){try{u=+localStorage.getItem(K+'tsU')||0}catch(x){}u=u||7500}cur.tsU=u;try{localStorage.setItem(K+'tsM',m?'1':'0')}catch(x){}tsBd();tsPrev()}
 function tsUSet(v){v=Math.round(+v||0);if(v<=0)return;cur.tsU=v;try{localStorage.setItem(K+'tsU',String(v));localStorage.setItem(K+'tsM','1')}catch(x){}tsBd();tsPrev()}
 function tsKm(k,v){cur.tsi=cur.tsi||{};cur.tsi[k]=+v||0;try{localStorage.setItem(K+'ti_'+k,String(+v||0))}catch(x){}tsPrev()}
@@ -1626,7 +1631,7 @@ async function guardarT(){const q=cur,m=$('#msg'),cl=v=>String(v||'').trim(),ip=
  const TR=q.tr.filter(trU).map(l=>{const o={n:cl(l.n),c:+l.c||0,r:+l.r||0};if(l.x)o.x=1;if(l.g)o.g=l.g;if(cl(l.tp))o.tp=cl(l.tp).toUpperCase();if(cl(l.mk))o.mk=cl(l.mk);return o});
  const M=ip?TM.reduce((a,l)=>a+(l.p||0),0):(+q.moT||0);
  const o={tipo:'t',...(q.rg?{rg:q.rg}:{}),...(q.cm?{cm:q.cm}:{}),...(q.cmp&&q.cmp.length?{cmp:q.cmp}:{}),id:q.id,num:q.num||0,fecha:q.fecha||today(),cliente:(q.cliente||'').trim(),domicilio:q.domicilio||'',tel:q.tel||'',cuit:q.cuit||'',marca:(q.marca||'').trim(),modelo:(q.modelo||'').trim().toUpperCase(),anio:q.anio||'',km:q.km||'',pkm:q.pkm||'',pf:q.pf||'',obs:q.obs||'',
-  tm:TM,tr:TR,tsi:q.tsi||{},...(q.tsNp?{tsNp:1}:{}),...(+q.tsU?{tsU:+q.tsU}:{}),moM:ip?'i':'t',moT:ip?0:(+q.moT||0),valD:valD(q),
+  tm:TM,tr:TR,tsi:q.tsi||{},...(q.tsNp?{tsNp:1}:{}),...(+q.tsU?{tsU:+q.tsU}:{}),...(q.tsX&&Object.values(q.tsX).some(v=>+v)?{tsX:q.tsX}:{}),moM:ip?'i':'t',moT:ip?0:(+q.moT||0),valD:valD(q),
   rep:[],res:TR.filter(l=>l.r>0).map(l=>({n:tlN0(l),c:l.c||1,i:l.r,x:1})),moTaller:M,pagos:q.pagos||[],motor:'',...tlOpts(q),estado:q.estado||'pend'};
  if(!o.cliente){m.textContent='Falta el nombre del cliente.';return}if(!TM.length&&!TR.length){m.textContent='Agregá al menos un trabajo o un repuesto.';return}
  if(!o.num){try{o.num=await reservarT();q.num=o.num}catch(x){m.textContent='No se pudo asignar el número. Probá de nuevo.';return}}
