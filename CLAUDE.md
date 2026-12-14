@@ -11,7 +11,8 @@ App de una rectificadora (presupuestos, órdenes, pagos/caja, cheques, clientes,
 ## Cómo trabajamos (acordado con el usuario)
 1. Cada cambio se hace primero en el artifact de Claude (leerlo con la acción `read`, editar, probar, publicar ahí) y se le muestra al usuario.
 2. **Solo cuando el usuario dice "publicalo"** se actualiza la app real:
-   `python3 tools/build_web.py <archivo del artifact>` → commit → push a `main`.
+   `python3 tools/build_web.py <archivo del artifact>` → commit (`index.html` y `version.json`) → push a `main`.
+   `build_web.py` pone un número de versión nuevo en la app (`APPV`) y en `version.json`; la app abierta lo revisa cada 5 minutos y al volver a primer plano, y si cambió muestra arriba el aviso "Nueva versión · Actualizar" (recarga sin cerrar la app).
 3. Si GitHub Pages no se actualiza, empujar un commit vacío (`git commit --allow-empty`).
 4. Si se cambia `sw.js`, subir el nombre del caché (`im-v1` → `im-v2`).
 
@@ -19,4 +20,5 @@ App de una rectificadora (presupuestos, órdenes, pagos/caja, cheques, clientes,
 - Fuera de Claude, `window.claude` no existe: la app crea uno propio (`window.claude.use('db')` → Firebase con login; `use('downloads')` → descarga normal). No cambiar la forma en que el resto de la app usa `db`.
 - La pantalla "Configuración" (antes Respaldo, `tab=='bk'`) tiene los respaldos y, fuera de Claude: Tu cuenta (cambiar contraseña), Usuarios y permisos (solo admin) e Importar datos.
 - Los permisos se aplican en la app (oculta/desactiva botones con `pmGate` y secciones con `tabOk`); las reglas de Firestore solo controlan quién entra.
+- Carpeta para los PDF (Configuración, solo computadora con Chrome/Edge): `pdPick` elige la carpeta con `showDirectoryPicker`, se guarda en IndexedDB (`im-carpeta`), y `bajar()` escribe ahí los .pdf. (El usuario no quiere botón de Drive en el celu.)
 - Imprimir: `imprimir(k)` arma las hojas con CanvasDoc en alta resolución y llama a `window.print()`; si el dispositivo no abre la impresión (p. ej. dentro de Claude), descarga un PDF para imprimir.

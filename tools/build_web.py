@@ -14,6 +14,12 @@ c = json.load(open(os.path.join(here, 'firebase.json'), encoding='utf-8'))
 assert "const FB_CFG=null;" in s and "const FB_ADMIN='';" in s, 'el fragmento no tiene FB_CFG/FB_ADMIN vacíos'
 s = s.replace("const FB_CFG=null;", "const FB_CFG=" + json.dumps(c['config'], ensure_ascii=False) + ";", 1)
 s = s.replace("const FB_ADMIN='';", "const FB_ADMIN=" + json.dumps(c['admin']) + ";", 1)
+# número de versión: la app lo compara con version.json y, si cambió, muestra el aviso "Nueva versión · Actualizar"
+import time
+ver = time.strftime('%Y%m%d%H%M%S', time.gmtime())
+if "const APPV='';" in s:
+    s = s.replace("const APPV='';", "const APPV='" + ver + "';", 1)
+    open(os.path.join(here, '..', 'version.json'), 'w', encoding='utf-8').write(json.dumps({'v': ver}) + '\n')
 head = '''<!doctype html>
 <html lang="es">
 <head>
@@ -38,4 +44,4 @@ tail = '''
 </html>
 '''
 open(out, 'w', encoding='utf-8').write(head + s + tail)
-print('index.html listo:', len(head + s + tail), 'bytes')
+print('index.html listo:', len(head + s + tail), 'bytes', '· versión', ver)
