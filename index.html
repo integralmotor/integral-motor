@@ -198,6 +198,7 @@ button.pri.svok,button.sv.svok{background:color-mix(in srgb,#25d366 17%,var(--cz
 .pdok{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#25d366 12%,#1a1d21);border:1px solid #2e7d4f}.pdok>span{font-size:20px;color:#7fe3a5}.pdno{padding:10px 12px;border-radius:10px;background:#1f2328;border:1px solid #3a4048}
 .verav{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 20px);display:flex;align-items:center;gap:12px;background:#e6e8eb;color:#0b1630;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px #000b;animation:verin .3s ease}.verav b{display:block;font-size:15px}.verav small{display:block;font-size:12.5px;color:#4a5260}.verav .vic{font-size:22px}.verav button{margin:0;min-height:42px;padding:0 14px;border-radius:12px;font-weight:700;white-space:nowrap}
 @keyframes verin{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+.jc.on{background:#5bbfd6!important;border-color:#5bbfd6!important;color:#0b1630!important;font-weight:800}
 /* CALMO-FIN */
 /* PCB-INI */
 /* ===== PC: menú fijo al costado + resumen al armar el presupuesto ===== */
@@ -1965,7 +1966,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261214033848';let verAv=false;
+const APPV='20261214150233';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
