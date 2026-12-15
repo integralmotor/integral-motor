@@ -23,9 +23,13 @@ service cloud.firestore {
       allow read: if habilitado();
       allow write: if admin();
     }
+    // contraseñas de los usuarios: solo las ve y las cambia el administrador
+    match /config/claves {
+      allow read, write: if admin();
+    }
     // todo lo demás (presupuestos, clientes, caja, stock, precios...)
     match /{coleccion}/{id} {
-      allow read, write: if habilitado() && !(coleccion == 'config' && id == 'usuarios');
+      allow read, write: if habilitado() && !(coleccion == 'config' && (id == 'usuarios' || id == 'claves'));
     }
   }
 }
