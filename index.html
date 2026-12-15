@@ -2052,7 +2052,7 @@ function svList(){const u=FBU&&FBU.email?uName(FBU.email):'',me=!SVP&&!svEnv();
  $('#app').innerHTML=`${HDB()}<div class=sv><div class=svtop><div><b>Presupuestos</b><small>👤 ${me?(FBU&&!FBU.admin&&u?e(u):'Administrador'):(u?e(u)+' · ':'')+'solo ver y enviar'+(SVP?' (prueba)':'')}</small></div>${me?`<button type=button class=svfull onclick="svFull()">☰ App completa</button>`:`<button type=button class=svout onclick="svOut()">${SVP?'Salir de la prueba':'Salir'}</button>`}</div><p id=msg class=dc style="margin:0 0 6px"></p>
  <input class=svq placeholder="🔍 N°, cliente, patente o motor…" value="${e(SVQ)}" oninput="SVQ=this.value;$('#svl').innerHTML=svL()">
  <div class=svf>${[['','Todos'],['r','🔧 Rectificación'],['t','🚗 Taller']].map(([k,l])=>`<button type=button class="${SVT==k?'on':''}" onclick="SVT='${k}';svList()">${l}</button>`).join('')}</div>
- <div id=svl class="${SVP||svEnv()?'svenv':''}">${svL()}</div></div>`}
+ <div id=svl class=svenv>${svL()}</div></div>`}
 function svOpen(id){SVY=scrollY;abrir(id,1);scrollTo(0,0)}
 function svDet(){const q=cur;if(!q)return svList();const pq=P.find(x=>x.id==q.id)||q,T=isT(pq),pg=paid(pq),f=Math.max(0,falta(pq)),k=EST[pq.estado]?pq.estado:'pend';
  $('#app').innerHTML=`${HDB()}<div class=sv><button type=button class=svback onclick="svBack()">← Volver</button>
@@ -2177,7 +2177,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261215112104';let verAv=false;
+const APPV='20261215113125';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
