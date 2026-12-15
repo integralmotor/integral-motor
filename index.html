@@ -2053,7 +2053,7 @@ function svList(){const u=FBU&&FBU.email?uName(FBU.email):'',me=!SVP&&!svEnv();
  <input class=svq placeholder="🔍 N°, cliente, patente o motor…" value="${e(SVQ)}" oninput="SVQ=this.value;$('#svl').innerHTML=svL()">
  <div class=svf>${[['','Todos'],['r','🔧 Rectificación'],['t','🚗 Taller']].map(([k,l])=>`<button type=button class="${SVT==k?'on':''}" onclick="SVT='${k}';svList()">${l}</button>`).join('')}</div>
  <div id=svl class=svenv>${svL()}</div></div>`}
-function svOpen(id){SVY=scrollY;abrir(id,1);scrollTo(0,0)}
+function svOpen(id){SVY=scrollY;abrir(id,1);scrollTo(0,0);svPush('det')}
 function svDet(){const q=cur;if(!q)return svList();const pq=P.find(x=>x.id==q.id)||q,T=isT(pq),pg=paid(pq),f=Math.max(0,falta(pq)),k=EST[pq.estado]?pq.estado:'pend';
  $('#app').innerHTML=`${HDB()}<div class=sv><button type=button class=svback onclick="svBack()">← Volver</button>
  <div class=svh><span class="sn${T?' t':''}">${e(nQ(pq)||'—')}</span><h3>${e(pq.cliente||'—')}</h3><p>${e(qDesc(pq))}${T&&+pq.km?' · '+(+pq.km).toLocaleString('es-AR')+' km':''}</p><p style="color:${SVC[k]};font-weight:700"><i class=sdot style="background:${SVC[k]}"></i>${EST[k].replace(/^\S+\s/,'')}</p>
@@ -2065,7 +2065,17 @@ function svDet(){const q=cur;if(!q)return svList();const pq=P.find(x=>x.id==q.id
  ${T?`<button type=button class="svb c" onclick="tarjeta()"><span>🪪</span><div>Enviar tarjeta de service<small>Para dejar en el vehículo</small></div></button>`:''}
  <p id=msg class=dc style="margin:4px 0"></p><p id=ec_msg class=okc style="margin:4px 0;font-size:15px"></p></div>`}
 async function svVer(){try{await (isT(cur)?prevT():prev())}catch(x){}}
-function svBack(){cur=null;render();scrollTo(0,SVY)}
+function svBack(){if(SVH[SVH.length-1]=='det')svPop();cur=null;render();scrollTo(0,SVY)}
+/* pantalla simple: botón "atrás" del celular → del presupuesto vuelve a la lista y cierra las ventanas de ver PDF / estado de cuenta
+   (la tarjeta de service ya maneja su propio "atrás") */
+let SVH=[],SVIGN=0;
+function svPush(k){try{history.pushState({sv:k},'');SVH.push(k)}catch(x){}}
+function svPop(){if(!SVH.length)return;SVH.pop();SVIGN++;try{history.back()}catch(x){SVIGN--}}
+const SVOV=['pvw','ecpv'];
+new MutationObserver(ms=>{if(!svOn())return;ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.id&&SVOV.includes(n.id))svPush('ov:'+n.id)});m.removedNodes.forEach(n=>{if(n.id&&SVOV.includes(n.id)&&!n._svpop&&SVH[SVH.length-1]=='ov:'+n.id)svPop()})})}).observe(document.body,{childList:true});
+addEventListener('popstate',()=>{if(SVIGN){SVIGN--;return}if(!svOn()||!SVH.length)return;const top=SVH[SVH.length-1];if(history.state&&history.state.sv===top)return;SVH.pop();
+ if(top.startsWith('ov:')){const o=document.getElementById(top.slice(3));if(o){o._svpop=1;if(o.id=='ecpv'&&typeof ecCl=='function')ecCl();else o.remove()}return}
+ if(top=='det'&&cur){cur=null;render();scrollTo(0,SVY)}});
 function svOut(){if(SVP){SVP=false;cur=null;tab='bk';render();scrollTo(0,0);return}confirma('¿Salir?','Para volver a entrar vas a necesitar tu usuario y contraseña.',()=>fbOut(),'Sí, salir')}
 function svTry(){SVP=true;SVQ='';SVT='';cur=null;render();scrollTo(0,0)}
 const svCard=()=>FBU&&!FBU.admin?'':`<div class=card><b style="font-size:18px">👁️ Pantalla "Solo ver y enviar"</b><p class=mu style="margin:6px 0 10px">Para otro teléfono: solo busca presupuestos y los envía por WhatsApp (presupuesto, estado de cuenta y tarjeta de service). No puede crear, editar ni cobrar. Se activa tildando "Solo ver y enviar" en el usuario.</p><button class=prv onclick="svTry()" style="width:100%;margin:0">Ver cómo se ve</button></div>`;
@@ -2177,7 +2187,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261215113125';let verAv=false;
+const APPV='20261215124357';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
