@@ -209,6 +209,25 @@ button.pri.svok,button.sv.svok{background:color-mix(in srgb,#25d366 17%,var(--cz
 .psfl .psbk span{font-size:13px!important}
 .psfl button.psnx{min-height:38px!important;padding:4px 10px!important;font-size:13px!important;display:flex;align-items:center;justify-content:center}
 .psfl button.psnx::after{font-size:18px!important;margin-left:5px!important;vertical-align:0!important}
+/* pantalla "Solo ver y enviar" */
+.sv{padding:12px 14px 40px;max-width:640px;margin:0 auto}.svtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}.svtop b{font-size:21px}.svtop small{display:block;color:#9aa3ad;font-size:13px;font-weight:600}
+button.svout{margin:0;background:transparent;border:1.5px solid #3a4048;color:#cfd3d8;font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px;min-height:0}
+input.svq{width:100%;box-sizing:border-box;border:1.5px solid #5bbfd6;border-radius:14px;padding:13px 14px;background:#15171a;font-size:17px;color:#e6e8eb}
+.svf{display:flex;gap:8px;margin:12px 0 4px}.svf button{flex:1;margin:0;padding:10px 4px;border-radius:12px;border:1.5px solid #3a4048;background:#1f2328;font-weight:800;font-size:14px;color:#cfd3d8;min-height:0;white-space:normal}.svf button.on{border-color:#e6e8eb;background:#2b3138;color:#fff}
+div.svc{display:block;width:100%;text-align:left;background:#1f2328;border:1px solid #2a2f36;border-radius:16px;padding:12px;margin:0 0 10px;color:#e6e8eb;font:inherit;min-height:0}
+.svc .sn,.svh .sn{flex:none;display:inline-block;font-weight:900;font-size:14px;border-radius:9px;padding:6px 8px;color:#fff;background:#b5391f;white-space:nowrap}.svc .sn.t,.svh .sn.t{background:#1f7a45}
+.svc .si{flex:1;min-width:0;display:block}.svc .si b{display:block;font-size:17px}.svc .si small{display:block;color:#9aa3ad;font-size:13.5px;font-weight:500}.svc .sr{flex:none;text-align:right;display:block}.svc .sr b{display:block;font-size:16px}.svc .sr small{font-size:12px;font-weight:700}
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.svh{background:#1f2328;border:1px solid #2a2f36;border-radius:18px;padding:16px;margin:4px 0 14px}.svh .sn{font-size:15px;padding:6px 10px}.svh h3{margin:10px 0 2px;font-size:22px}.svh p{margin:2px 0;color:#9aa3ad;font-size:15px}
+.svh .tt{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #2a2f36;font-size:15px}.svh .tt b{font-size:18px}
+button.svb{display:flex;align-items:center;gap:12px;width:100%;border-radius:16px;padding:15px 16px;margin:0 0 10px;font-size:17px;font-weight:800;text-align:left;border:1.5px solid;min-height:0}.svb>span{font-size:24px;flex:none;display:flex}.svb small{display:block;font-size:12.5px;font-weight:600;opacity:.8}
+.svb.v{background:#262b31;border-color:#4a525c;color:#e6e8eb}.svb.w{background:#173d27;border-color:#34c470;color:#8ff0b4}.svb.e{background:#1c2f3a;border-color:#5bbfd6;color:#bfeaf4}.svb.c{background:#3a2a17;border-color:#e0a030;color:#ffd38a}
+button.svback{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;background:#f1f2f4!important;color:#15181c!important;border:0;font-weight:800;font-size:15px;margin:0 0 12px;min-height:0}
+.svtap{display:flex;align-items:center;gap:12px;cursor:pointer}.svc .sl{display:block;margin-top:3px;font-size:13px;font-weight:700;color:#9aa3ad}.svc .sl b{display:inline;font-size:15px;color:#e6e8eb}.svc .sl span{white-space:nowrap}
+.svbt{display:flex;gap:8px;margin-top:10px}.svbt button{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 10px;border-radius:11px;font-weight:800;font-size:15px;border:1.5px solid}
+.svbt .svbv{background:#262b31;border-color:#4a525c;color:#e6e8eb}.svbt .svbw{background:#173d27;border-color:#34c470;color:#8ff0b4}
+button.svfull{margin:0;background:#2b3138;border:1.5px solid #5bbfd6;color:#bfeaf4;font-weight:800;font-size:14px;padding:8px 12px;border-radius:10px;white-space:nowrap;min-height:0}
+.svbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 12px;padding:10px 12px;border-radius:14px;background:#1c2f3a;border:1.5px solid #5bbfd6;color:#bfeaf4;font-weight:700;font-size:14px}.svbar button{margin:0;background:#5bbfd6;color:#0b1630;border:0;font-weight:800;padding:8px 12px;border-radius:10px;white-space:nowrap;min-height:0}
 /* CALMO-FIN */
 /* PCB-INI */
 /* ===== PC: menú fijo al costado + resumen al armar el presupuesto ===== */
@@ -276,7 +295,7 @@ const ENCL=!!window.claude;
 try{const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);if(ios){let m=document.querySelector('meta[name=viewport]');if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m)}m.content='width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover'}
  const st=document.createElement('style');st.textContent='html,body,button,input,select,textarea,label,a,[onclick]{touch-action:manipulation}';document.head.appendChild(st)}catch(x){}
 /* ===== Permisos por usuario (solo fuera de Claude). El administrador y "Todo" pueden todo. ===== */
-const PMK={todo:'Todo',pres:'Nuevo presupuesto',ord:'Nueva orden',cli:'Nuevo cliente',cob:'Cobros'};
+const PMK={todo:'Todo',pres:'Nuevo presupuesto',ord:'Nueva orden',cli:'Nuevo cliente',cob:'Cobros',env:'Solo ver y enviar (pantalla simple)'};
 function myPerm(){if(!FBU||FBU.admin)return null;const r=(FBU.perm||[]).find(x=>x&&x.m==FBU.email);return r?(r.p||[]):['todo']}
 const can=k=>{const p=myPerm();return !p||p.includes('todo')||p.includes(k)};
 const tabOk=t=>can('todo')||['','pres','ord','cli','bk'].includes(t)||(can('cob')&&['pag','pen','chq'].includes(t));
@@ -1939,7 +1958,7 @@ async function usrNewPw(){const u=(($('#nu_u')||{}).value||'').trim().toLowerCas
  catch(x){const c=(x&&x.code)||'';usrMsg('dc',/email-already-in-use/.test(c)?'Ese usuario ya existe. Elegí otro nombre.':/weak-password/.test(c)?'La contraseña es muy débil: usá 6 caracteres o más.':/operation-not-allowed/.test(c)?'Falta activar "Correo electrónico/contraseña" en Firebase.':'No se pudo crear el usuario ('+c+').')}}
 function usrDel(i){const x=usrL()[i];if(!x)return;confirma('¿Quitar a este usuario?',uName(x.m)+' ya no va a poder entrar.',()=>usrSave((FBU.emails||[]).filter(m=>m!=x.m),(FBU.perm||[]).filter(y=>y&&y.m!=x.m)),'Sí, quitar')}
 function usrPm(i,k,on){const x=usrL()[i];if(!x)return;const m=x.m,c=usrP(m),old=(FBU.perm||[]).find(y=>y&&y.m==m)||{};
- const p=k=='todo'?(on?['todo']:[]):(on?[...c.filter(y=>y!='todo'&&y!=k),k]:c.filter(y=>y!=k&&y!='todo'));
+ const p=k=='todo'||k=='env'?(on?[k]:[]):(on?[...c.filter(y=>y!='todo'&&y!='env'&&y!=k),k]:c.filter(y=>y!=k&&y!='todo'));
  usrSave(FBU.emails||[],[...(FBU.perm||[]).filter(y=>y&&y.m!=m),{...old,m,p}])}
 async function pwChg(){const a=(($('#pw_a')||{}).value||''),b=(($('#pw_b')||{}).value||'');
  if(a.length<6){pwMsg('dc','La contraseña tiene que tener 6 caracteres o más.');return}if(a!==b){pwMsg('dc','Las dos contraseñas no son iguales.');return}
@@ -1951,7 +1970,7 @@ ${usrL().map((x,i)=>{const p=usrP(x.m),T=p.includes('todo');return `<div class=u
 <p id=usrm class=${USRM[0]}>${e(USRM[1])}</p>
 <div class=usr><b>Crear usuario con contraseña</b><p class=mu style="margin:2px 0 6px">Para los del taller: entran con un nombre de usuario y la contraseña que les des (6 caracteres o más).</p><div class=g><input id=nu_u placeholder="Usuario (ej: juan)" autocapitalize=none spellcheck=false autocomplete=off><input id=nu_p placeholder="Contraseña" autocomplete=off></div><button class=pri onclick="usrNewPw()" style="margin-top:8px">${PLI}Crear usuario</button></div>
 <div class=usr><b>Agregar cuenta de Google</b><div class=row style="margin-top:6px"><input id=usr_m type=email placeholder="mail@gmail.com" autocomplete=off><button class=pri onclick="usrAdd()" style="white-space:nowrap">Agregar</button></div></div></div><div class=card><b>Importar datos</b><p class=mu style="margin:4px 0 8px">Cargá el archivo de datos (JSON) que descargaste de la app. Se usa una sola vez, al mudarla.</p><input type=file accept=".json,application/json" onchange="impJ(this)"><p id=impm class=${IMPM[0]}>${e(IMPM[1])}</p></div>`);
-function vb(){return pdCard()+vUsr()+(!can('todo')?'':`<div class=card><b>Respaldo completo</b><p class=mu>Descarga todos los datos: clientes, presupuestos con su detalle, entregas, cheques, salidas, órdenes de reparación, egresos de caja, proveedores, stock, motores y precios.</p><div class=row style="flex-wrap:wrap"><button class=xlsb onclick="bkSheets()" style="flex:1 1 100%">${ICD}Descargar Excel</button><button class=pdfb onclick="bkPdf()" style="flex:1 1 100%">${ICD}Descargar PDF</button></div><p id=bkm class=mu></p></div><div class=card><b>Datos completos (para mudar la app)</b><p class=mu>Descarga en un solo archivo todos los datos tal cual están guardados: presupuestos, clientes, órdenes, entregas, cheques, caja, proveedores, stock y precios. Sirve para pasarlos a la versión de la app fuera de Claude.</p><button class=vpb onclick="expJ()" style="width:100%">${ICD}Descargar datos (JSON)</button></div><div class=card><b>Pasarlo a Google Sheets (AppSheet)</b><p class=mu style="margin:4px 0 6px">Se usa el mismo archivo de Excel:</p><ol class=mu style="margin:0;padding-left:20px"><li>Descargá el Excel.</li><li>Subilo a Google Drive.</li><li>Abrilo con Google Sheets y elegí Archivo → Guardar como hoja de cálculo de Google.</li></ol><p class=mu>Cada pestaña tiene una fila de títulos y una columna de ID única, lista para usarla como tabla en AppSheet.</p></div>`)}
+function vb(){return pdCard()+vUsr()+svCard()+(!can('todo')?'':`<div class=card><b>Respaldo completo</b><p class=mu>Descarga todos los datos: clientes, presupuestos con su detalle, entregas, cheques, salidas, órdenes de reparación, egresos de caja, proveedores, stock, motores y precios.</p><div class=row style="flex-wrap:wrap"><button class=xlsb onclick="bkSheets()" style="flex:1 1 100%">${ICD}Descargar Excel</button><button class=pdfb onclick="bkPdf()" style="flex:1 1 100%">${ICD}Descargar PDF</button></div><p id=bkm class=mu></p></div><div class=card><b>Datos completos (para mudar la app)</b><p class=mu>Descarga en un solo archivo todos los datos tal cual están guardados: presupuestos, clientes, órdenes, entregas, cheques, caja, proveedores, stock y precios. Sirve para pasarlos a la versión de la app fuera de Claude.</p><button class=vpb onclick="expJ()" style="width:100%">${ICD}Descargar datos (JSON)</button></div><div class=card><b>Pasarlo a Google Sheets (AppSheet)</b><p class=mu style="margin:4px 0 6px">Se usa el mismo archivo de Excel:</p><ol class=mu style="margin:0;padding-left:20px"><li>Descargá el Excel.</li><li>Subilo a Google Drive.</li><li>Abrilo con Google Sheets y elegí Archivo → Guardar como hoja de cálculo de Google.</li></ol><p class=mu>Cada pestaña tiene una fila de títulos y una columna de ID única, lista para usarla como tabla en AppSheet.</p></div>`)}
 async function bajar(nom,data){const m=$('#bkm')||$('#msg');if(m)m.className='mu';let d=null;try{d=await window.claude.use("downloads")}catch(x){}
  if(!d){if(m)m.textContent='La descarga no está disponible en este dispositivo.';return}
  if(PDIR&&/\.pdf$/i.test(nom)){const r=await pdTry(nom,data);if(r===true){if(m){m.className='okc';m.textContent='Listo ✓ Guardado en la carpeta '+PDIR.name+'.'}fxT('<span class=ok>✓</span> PDF guardado en <b>'+e(PDIR.name)+'</b>: '+e(nom));return true}}
@@ -1962,6 +1981,49 @@ function sbFix(){const sb=document.getElementById('sbar');if(!sb)return;sb.style
  const ra=a.getBoundingClientRect(),bs=[...fl.querySelectorAll('button')].filter(x=>x.offsetParent).map(x=>x.getBoundingClientRect());if(!ra.width)return;
  if(bs.some(r=>r.left<ra.right+6&&r.right>ra.left&&r.top<ra.bottom&&r.bottom>ra.top)){const top=Math.min(...bs.map(r=>r.top));sb.style.bottom=Math.round(innerHeight-top+8)+'px'}}
 {const _u=sbarU;sbarU=function(){const r=_u.apply(this,arguments);requestAnimationFrame(sbFix);return r};const _p=psApply;psApply=function(){const r=_p.apply(this,arguments);requestAnimationFrame(sbFix);return r};addEventListener('resize',()=>requestAnimationFrame(sbFix))}
+/* ===== Modo "Solo ver y enviar": para un usuario con el permiso env ve una sola pantalla (buscar presupuesto → ver o enviar por WhatsApp
+   presupuesto, estado de cuenta, estado de cuenta general y tarjeta de service). El administrador lo puede probar desde Configuración. ===== */
+let SVP=false,SVQ='',SVT='',SVY=0;
+const svEnv=()=>{const p=myPerm();return !!p&&p.includes('env')&&!p.includes('todo')};
+/* en el celu, quien tiene acceso a todo (el administrador) abre en la pantalla simple; "App completa" la deja y el celu lo recuerda */
+const svPhone=()=>{try{return matchMedia('(pointer:coarse)').matches&&innerWidth<820}catch(x){return false}},svAll=()=>{const p=myPerm();return !p||p.includes('todo')},
+ svMeOn=()=>{try{return localStorage.getItem(K+'svMe')!=='0'}catch(x){return true}},svMe=()=>svPhone()&&svAll()&&svMeOn();
+const svOn=()=>SVP||svEnv()||svMe();
+let SVSIL=0;
+function svFull(){try{localStorage.setItem(K+'svMe','0')}catch(x){}SVP=false;cur=null;tab='';render();scrollTo(0,0)}
+function svSimple(){try{localStorage.setItem(K+'svMe','1')}catch(x){}cur=null;tab='';render();scrollTo(0,0)}
+/* Enviar desde la lista: arma el PDF de ese presupuesto y abre WhatsApp sin salir de la lista */
+async function svWaQ(id){if(!P.some(x=>x.id==id))return;const y=scrollY;SVSIL=1;try{abrir(id,1)}finally{SVSIL=0}if(!cur)return;try{await waPdf()}catch(x){}cur=null;scrollTo(0,y)}
+const SVC={pend:'#cfd3d8',proc:'#5b8cff',ter:'#e0a030',ent:'#34c470',rech:'#e5484d'};
+const svL=()=>{const q0=nzS(SVQ).trim(),L=P.filter(q=>!q.soloOrd&&(!SVT||(SVT=='t')==isT(q))&&(!q0||nzS((q.cliente||'')+' '+(q.marca||'')+' '+(q.modelo||'')+' '+pNorm(q.modelo)+' '+vehN(q)+' n° '+nQ(q)+' '+String(q.num||'')+' '+cnoN(ck(q))).includes(q0))).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')||(b.num||0)-(a.num||0));
+ if(!L.length)return `<p class=mu style="text-align:center;margin-top:16px">${P.some(q=>!q.soloOrd)?'Ningún presupuesto coincide.':'Todavía no hay presupuestos.'}</p>`;let mo='';
+ return L.slice(0,300).map(q=>{const m=(q.fecha||'').slice(0,7),h=m!=mo?(mo=m,`<div class=zlt>${mesLb(m)}</div>`):'',k=EST[q.estado]?q.estado:'pend';
+  return h+`<div class=svc><div class=svtap role=button tabindex=0 onclick="svOpen('${q.id}')"><span class="sn${isT(q)?' t':''}">${e(nQ(q)||'—')}</span><span class=si><b>${e(q.cliente||'—')}</b><small>${e(qDesc(q))}${q.fecha?' · '+fd(q.fecha).slice(0,5):''}</small><span class=sl><b>${fm(tp(q))}</b> · <span style="color:${SVC[k]}"><i class=sdot style="background:${SVC[k]}"></i>${EST[k].replace(/^\S+\s/,'')}</span></span></span></div><div class=svbt><button type=button class=svbv onclick="verPdfQ('${q.id}')">📄 Ver</button><button type=button class=svbw onclick="svWaQ('${q.id}')"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg> Enviar</button></div></div>`}).join('')};
+function svList(){const u=FBU&&FBU.email?uName(FBU.email):'',me=!SVP&&!svEnv();
+ $('#app').innerHTML=`${HDB()}<div class=sv><div class=svtop><div><b>Presupuestos</b><small>👤 ${me?(FBU&&!FBU.admin&&u?e(u):'Administrador'):(u?e(u)+' · ':'')+'solo ver y enviar'+(SVP?' (prueba)':'')}</small></div>${me?`<button type=button class=svfull onclick="svFull()">☰ App completa</button>`:`<button type=button class=svout onclick="svOut()">${SVP?'Salir de la prueba':'Salir'}</button>`}</div><p id=msg class=dc style="margin:0 0 6px"></p>
+ <input class=svq placeholder="🔍 N°, cliente, patente o motor…" value="${e(SVQ)}" oninput="SVQ=this.value;$('#svl').innerHTML=svL()">
+ <div class=svf>${[['','Todos'],['r','🔧 Rectificación'],['t','🚗 Taller']].map(([k,l])=>`<button type=button class="${SVT==k?'on':''}" onclick="SVT='${k}';svList()">${l}</button>`).join('')}</div>
+ <div id=svl>${svL()}</div></div>`}
+function svOpen(id){SVY=scrollY;abrir(id,1);scrollTo(0,0)}
+function svDet(){const q=cur;if(!q)return svList();const pq=P.find(x=>x.id==q.id)||q,T=isT(pq),pg=paid(pq),f=Math.max(0,falta(pq)),k=EST[pq.estado]?pq.estado:'pend';
+ $('#app').innerHTML=`${HDB()}<div class=sv><button type=button class=svback onclick="svBack()">← Volver</button>
+ <div class=svh><span class="sn${T?' t':''}">${e(nQ(pq)||'—')}</span><h3>${e(pq.cliente||'—')}</h3><p>${e(qDesc(pq))}${T&&+pq.km?' · '+(+pq.km).toLocaleString('es-AR')+' km':''}</p><p style="color:${SVC[k]};font-weight:700"><i class=sdot style="background:${SVC[k]}"></i>${EST[k].replace(/^\S+\s/,'')}</p>
+ <div class=tt><span>Total</span><b>${fm(tp(pq))}</b></div>${pg>0?`<div class=tt style="border:0;padding-top:4px;margin-top:4px"><span>Pagó</span><b style="color:#7fe3a5">${fm(pg)}${f<=0?' ✓':''}</b></div>`:''}${f>0&&!rech(pq)?`<div class=tt style="border:0;padding-top:4px;margin-top:4px"><span>Falta</span><b style="color:#ff9a85">${fm(f)}</b></div>`:''}</div>
+ <button type=button class="svb v" onclick="svVer()"><span>📄</span><div>Ver presupuesto</div></button>
+ <button type=button class="svb w" onclick="waPdf()"><span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34c470" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></span><div>Enviar presupuesto<small>Por WhatsApp, en PDF</small></div></button>
+ <button type=button class="svb e" onclick="ecFotoQ('${pq.id}')"><span>📊</span><div>Enviar estado de cuenta<small>De este presupuesto</small></div></button>
+ <button type=button class="svb e" onclick="ecFotoG(ck(cur))"><span>📒</span><div>Estado de cuenta general<small>Todos los presupuestos de ${e(pq.cliente||'este cliente')}</small></div></button>
+ ${T?`<button type=button class="svb c" onclick="tarjeta()"><span>🪪</span><div>Enviar tarjeta de service<small>Para dejar en el vehículo</small></div></button>`:''}
+ <p id=msg class=dc style="margin:4px 0"></p><p id=ec_msg class=okc style="margin:4px 0;font-size:15px"></p></div>`}
+async function svVer(){try{await (isT(cur)?prevT():prev())}catch(x){}}
+function svBack(){cur=null;render();scrollTo(0,SVY)}
+function svOut(){if(SVP){SVP=false;cur=null;tab='bk';render();scrollTo(0,0);return}confirma('¿Salir?','Para volver a entrar vas a necesitar tu usuario y contraseña.',()=>fbOut(),'Sí, salir')}
+function svTry(){SVP=true;SVQ='';SVT='';cur=null;render();scrollTo(0,0)}
+const svCard=()=>FBU&&!FBU.admin?'':`<div class=card><b style="font-size:18px">👁️ Pantalla "Solo ver y enviar"</b><p class=mu style="margin:6px 0 10px">Para otro teléfono: solo busca presupuestos y los envía por WhatsApp (presupuesto, estado de cuenta y tarjeta de service). No puede crear, editar ni cobrar. Se activa tildando "Solo ver y enviar" en el usuario.</p><button class=prv onclick="svTry()" style="width:100%;margin:0">Ver cómo se ve</button></div>`;
+{const _r=render;render=function(){if(svOn()&&!cur&&!oc)return svList();const r=_r.apply(this,arguments);if(!tab&&!cur&&!oc&&svPhone()&&svAll()&&!SVP){const a=$('#app');if(a&&!a.querySelector('.svbar')){const h=a.querySelector('.hdb');const t='<div class=svbar><span>📱 Estás en la app completa</span><button type=button onclick="svSimple()">Volver a simple</button></div>';if(h)h.insertAdjacentHTML('afterend',t);else a.insertAdjacentHTML('afterbegin',t)}}return r};
+ const _v=vw;vw=function(){if(svOn())return SVSIL?void 0:svDet();return _v.apply(this,arguments)};
+ const _t=edT;edT=function(){if(svOn())return SVSIL?void 0:svDet();return _t.apply(this,arguments)};
+ const _ro=talRO;talRO=function(){if(svOn())return;return _ro.apply(this,arguments)}}
 /* ===== Carpeta para los PDF (computadora con Chrome/Edge): cada PDF se guarda solo en la carpeta elegida, p. ej. una de Google Drive ===== */
 const PDK=(()=>{let db=null;const op=()=>db||(db=new Promise((r,j)=>{const q=indexedDB.open('im-carpeta',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}));
  const tx=async(md,f)=>{const d=await op();return new Promise((r,j)=>{const t=d.transaction('h',md),q=f(t.objectStore('h'));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>j(t.error)})};
@@ -1982,7 +2044,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261214180845';let verAv=false;
+const APPV='20261215011702';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
