@@ -1952,10 +1952,21 @@ function usrAdd(){const i=$('#usr_m'),v=((i&&i.value)||'').trim().toLowerCase(),
 async function usrNewPw(){const u=(($('#nu_u')||{}).value||'').trim().toLowerCase(),p=($('#nu_p')||{}).value||'';
  if(!/^[a-z0-9._-]{3,20}$/.test(u)){usrMsg('dc','El usuario tiene que tener de 3 a 20 letras o números, sin espacios ni tildes.');return}
  if(p.length<6){usrMsg('dc','La contraseña tiene que tener 6 caracteres o más.');return}
+ if((FBU.perm||[]).some(x=>x&&x.m==u+UDOM&&x.uid)){usrMsg('dc','"'+u+'" ya está en la lista de usuarios.');return}
  usrMsg('mu','Creando el usuario…');
  try{const sec=(firebase.apps||[]).find(a=>a.name=='alta')||firebase.initializeApp(FB_CFG,'alta');const r=await sec.auth().createUserWithEmailAndPassword(u+UDOM,p);const uid=r.user.uid;try{await sec.auth().signOut()}catch(x){}
   await usrSave(FBU.emails||[],[...(FBU.perm||[]).filter(x=>x&&x.m!=u+UDOM),{m:u+UDOM,uid,p:[]}]);usrMsg('okc','Usuario "'+u+'" creado ✓ Pasale la contraseña y tildá qué puede hacer.')}
- catch(x){const c=(x&&x.code)||'';usrMsg('dc',/email-already-in-use/.test(c)?'Ese usuario ya existe. Elegí otro nombre.':/weak-password/.test(c)?'La contraseña es muy débil: usá 6 caracteres o más.':/operation-not-allowed/.test(c)?'Falta activar "Correo electrónico/contraseña" en Firebase.':'No se pudo crear el usuario ('+c+').')}}
+ catch(x){const c=(x&&x.code)||'';if(/email-already-in-use/.test(c)){await usrRec(u,p,'');return}usrMsg('dc',/weak-password/.test(c)?'La contraseña es muy débil: usá 6 caracteres o más.':/operation-not-allowed/.test(c)?'Falta activar "Correo electrónico/contraseña" en Firebase.':'No se pudo crear el usuario ('+c+').')}}
+/* un usuario que se quitó de la lista sigue existiendo en Firebase: para volver a usar el nombre se entra a esa cuenta con la contraseña que tenía,
+   se le pone la contraseña nueva y vuelve a la lista (si la contraseña nueva es la misma, no hace falta la anterior) */
+async function usrRec(u,p,old){const sec=(firebase.apps||[]).find(a=>a.name=='alta')||firebase.initializeApp(FB_CFG,'alta');usrMsg('mu','Recuperando el usuario…');
+ try{const r=await sec.auth().signInWithEmailAndPassword(u+UDOM,old||p);if(old&&old!==p)await r.user.updatePassword(p);const uid=r.user.uid;try{await sec.auth().signOut()}catch(x){}
+  await usrSave(FBU.emails||[],[...(FBU.perm||[]).filter(x=>x&&x.m!=u+UDOM),{m:u+UDOM,uid,p:[]}]);usrMsg('okc','Usuario "'+u+'" recuperado ✓ Ya puede entrar con la contraseña nueva. Tildá qué puede hacer.');const w=$('#nu_rec');if(w)w.remove()}
+ catch(x){try{await sec.auth().signOut()}catch(y){}const c=(x&&x.code)||'';
+  if(/wrong-password|invalid-credential|invalid-login|user-not-found/.test(c)||!c){usrMsg('dc',old?'Esa no es la contraseña que tenía "'+u+'". Probá de nuevo o usá otro nombre.':'"'+u+'" ya se usó antes. Para volver a usarlo escribí abajo la contraseña que tenía.');
+   if(!$('#nu_rec')){const m=$('#usrm');if(m)m.insertAdjacentHTML('afterend',`<div id=nu_rec class=usr><b>Recuperar "${e(u)}"</b><div class=g style="margin-top:6px"><label>Contraseña que tenía antes<input id=nu_old type=password autocomplete=off></label></div><div class=row style="margin-top:8px;gap:8px"><button class=pri onclick="usrRec('${u}',($('#nu_p')||{}).value||'',($('#nu_old')||{}).value||'')">Recuperar con la contraseña nueva</button><button onclick="$('#nu_rec').remove();usrMsg('mu','')">Cancelar</button></div><p class=mu style="font-size:13px;margin:6px 0 0">Si no te acordás de la contraseña anterior, usá otro nombre.</p></div>`)}}
+  else if(/too-many-requests/.test(c))usrMsg('dc','Demasiados intentos. Esperá unos minutos y probá de nuevo.');
+  else usrMsg('dc','No se pudo recuperar el usuario ('+c+').')}}
 function usrDel(i){const x=usrL()[i];if(!x)return;confirma('¿Quitar a este usuario?',uName(x.m)+' ya no va a poder entrar.',()=>usrSave((FBU.emails||[]).filter(m=>m!=x.m),(FBU.perm||[]).filter(y=>y&&y.m!=x.m)),'Sí, quitar')}
 function usrPm(i,k,on){const x=usrL()[i];if(!x)return;const m=x.m,c=usrP(m),old=(FBU.perm||[]).find(y=>y&&y.m==m)||{};
  const p=k=='todo'||k=='env'?(on?[k]:[]):(on?[...c.filter(y=>y!='todo'&&y!='env'&&y!=k),k]:c.filter(y=>y!=k&&y!='todo'));
@@ -2044,7 +2055,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261215011702';let verAv=false;
+const APPV='20261215013034';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
