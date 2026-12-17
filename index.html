@@ -291,6 +291,7 @@ button.pri:not(.svok)[onclick*="guardar"],button.pri:not(.svok)[onclick*="uardar
 /* descargas */
 .dlw{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f2c14e1a;border:1px solid #f2c14e66;font-size:14px;line-height:1.4}.dlw button{margin-left:6px;padding:4px 10px;font-size:13px}
 .dlun{background:none;border:0;color:#9fc7ff;text-decoration:underline;font-size:14px;padding:4px}
+#pcsb .pcout{margin-top:14px;border-top:1px solid var(--bd);border-radius:0;padding-top:12px;color:#ff9a85}
 /* CALMO-FIN */
 /* PCB-INI */
 /* ===== PC: menú fijo al costado + resumen al armar el presupuesto ===== */
@@ -2325,7 +2326,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261217025839';let verAv=false;
+const APPV='20261217031014';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
@@ -2912,11 +2913,13 @@ function pcSb(){let d=document.getElementById('pcsb');if(!PCQ.matches){if(d)d.in
  if(!d){d=document.createElement('div');d.id='pcsb';d.className='noprint';document.body.appendChild(d)}
  const a=pcAct(),N=pcCnt(),it=k=>`<button type=button class="${a==k?'on':''}" style="--c:${SCO[k]||'#2f6fd6'}" onclick="pcGo('${k}')"><i>${k=='home'?hic('home',18):hem(k,17)}</i><span>${k=='home'?'Inicio':PCNM[k]||SNM[k]}</span>${N[k]?`<em>${N[k]}</em>`:''}</button>`,
   ph=(/<span>([\s\S]*)<\/span>/.exec(HDB())||[])[1]||'';
- const h=`<img class=lg src="${LTD}" alt="Rectificaciones Integral Motor" onclick="pcGo('home')"><div class=ph>${ph}</div>${it('home')}${PCM.map(([t,ks])=>(ks=ks.filter(tabOk)).length?`<small>${t}</small>${ks.map(it).join('')}`:'').join('')}`;
+ const h=`<img class=lg src="${LTD}" alt="Rectificaciones Integral Motor" onclick="pcGo('home')"><div class=ph>${ph}</div>${it('home')}${PCM.map(([t,ks])=>(ks=ks.filter(tabOk)).length?`<small>${t}</small>${ks.map(it).join('')}`:'').join('')}${typeof FBU!='undefined'&&FBU?`<button type=button class=pcout style="--c:#c62828" onclick="pcOut()"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></i><span>Cerrar sesión</span></button>`:''}`;
  if(d.innerHTML!==h)d.innerHTML=h}
 /* lo que está abierto para editar (presupuesto u orden) y si se cambió algo desde que se abrió */
 function pcSnap(){const o=cur||oc;if(o!==PCC){PCC=o;try{PCS=o?JSON.stringify(o):''}catch(x){PCS=''}}}
 function pcDirty(){const o=cur||oc;if(!o||!document.querySelector('#app .hbar .pri'))return false;if(o!==PCC)return true;try{return JSON.stringify(o)!==PCS}catch(x){return true}}
+/* menú de la izquierda: cerrar sesión (abajo de Configuración) */
+function pcOut(){confirma('¿Cerrar sesión?',(pcDirty()?'Los cambios que no guardaste se pierden. ':'')+'Para volver a entrar vas a necesitar tu cuenta o tu usuario y contraseña.',()=>fbOut(),'Sí, cerrar sesión')}
 function pcGo(k){if(pcDirty()){confirma('¿Salir sin guardar?','Los cambios que no guardaste se pierden.',()=>pcIr(k),'Sí, salir');return}pcIr(k)}
 function pcIr(k){const v=$('#cfm');if(v)v.remove();cur=null;oc=null;ofrom='';OED=false;PFO=null;if(k=='pag')irPag();else{tab=k=='home'?'':k;render()}scrollTo(0,0)}
 /* armado del presupuesto: a la derecha queda fijo un resumen con el total, que se actualiza mientras se carga */
