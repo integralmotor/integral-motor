@@ -292,6 +292,9 @@ button.pri:not(.svok)[onclick*="guardar"],button.pri:not(.svok)[onclick*="uardar
 .dlw{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f2c14e1a;border:1px solid #f2c14e66;font-size:14px;line-height:1.4}.dlw button{margin-left:6px;padding:4px 10px;font-size:13px}
 .dlun{background:none;border:0;color:#9fc7ff;text-decoration:underline;font-size:14px;padding:4px}
 #pcsb .pcout{margin-top:14px;border-top:1px solid var(--bd);border-radius:0;padding-top:12px;color:#ff9a85}
+/* celu, app completa: botón para pasar a la app simple, en el renglón de Inicio */
+.hmi:has(.asb){display:flex;align-items:center;gap:8px}
+body .hmi button.asb{margin:0 auto;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1.5px solid #5bbfd6;background:#1c2f3a;color:#bfeaf4;font-weight:800;font-size:14px;white-space:nowrap;min-height:0;width:auto;flex:none}
 /* CALMO-FIN */
 /* PCB-INI */
 /* ===== PC: menú fijo al costado + resumen al armar el presupuesto ===== */
@@ -2218,7 +2221,7 @@ addEventListener('popstate',()=>{if(SVIGN){SVIGN--;return}if(!svOn()||!SVH.lengt
 function svOut(){if(SVP){SVP=false;cur=null;tab='bk';render();scrollTo(0,0);return}confirma('¿Salir?','Para volver a entrar vas a necesitar tu usuario y contraseña.',()=>fbOut(),'Sí, salir')}
 function svTry(){SVP=true;SVQ='';SVT='';cur=null;render();scrollTo(0,0)}
 const svCard=()=>FBU&&!FBU.admin?'':`<div class=card><b style="font-size:18px">👁️ Pantalla "Solo ver y enviar"</b><p class=mu style="margin:6px 0 10px">Para otro teléfono: solo busca presupuestos y los envía por WhatsApp (presupuesto, estado de cuenta y tarjeta de service). No puede crear, editar ni cobrar. Se activa tildando "Solo ver y enviar" en el usuario.</p><button class=prv onclick="svTry()" style="width:100%;margin:0">Ver cómo se ve</button></div>`;
-{const _r=render;render=function(){if(svOn()&&!cur&&!oc)return svList();const r=_r.apply(this,arguments);if(!tab&&!cur&&!oc&&svPhone()&&svAll()&&!SVP){const a=$('#app');if(a&&!a.querySelector('.svbar')){const h=a.querySelector('.hdb');const t='<div class=svbar><span>📱 Estás en la app completa</span><button type=button onclick="svSimple()">Volver a simple</button></div>';if(h)h.insertAdjacentHTML('afterend',t);else a.insertAdjacentHTML('afterbegin',t)}}return r};
+{const _r=render;render=function(){if(svOn()&&!cur&&!oc)return svList();const r=_r.apply(this,arguments);if(!tab&&!cur&&!oc&&svPhone()&&svAll()&&!SVP){const a=$('#app');if(a&&!a.querySelector('.asb')){const h=a.querySelector('.hmi>b');if(h)h.insertAdjacentHTML('afterend','<button type=button class=asb onclick="svSimple()">App simple</button>')}}return r};
  const _v=vw;vw=function(){if(svOn())return SVSIL?void 0:svDet();return _v.apply(this,arguments)};
  const _t=edT;edT=function(){if(svOn())return SVSIL?void 0:svDet();return _t.apply(this,arguments)};
  const _ro=talRO;talRO=function(){if(svOn())return;return _ro.apply(this,arguments)}}
@@ -2326,7 +2329,7 @@ async function pdTry(nom,data){try{if(await pdSave(nom,data,1))return true}catch
 /* aviso abajo de la pantalla */
 function fxT(h,fijo,cl){let t=document.getElementById('fxt');if(t){clearTimeout(t._tm);t.remove()}t=document.createElement('div');t.id='fxt';t.className='fxt'+(cl?' '+cl:'');t.innerHTML=h;document.body.appendChild(t);if(!fijo)t._tm=setTimeout(()=>t.remove(),5000);return t}
 /* ===== Aviso de versión nueva (solo en la app publicada: el número lo pone tools/build_web.py) ===== */
-const APPV='20261217031014';let verAv=false;
+const APPV='20261217031751';let verAv=false;
 async function verChk(){if(!APPV||verAv||document.visibilityState!='visible')return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j&&j.v&&j.v!=APPV){verAv=true;const d=document.createElement('div');d.id='verav';d.className='verav';d.innerHTML='<span class=vic>✨</span><div><b>Nueva versión</b><small>Tocá Actualizar para usarla</small></div><button class=pri onclick="verUpd()">⟳ Actualizar</button>';document.body.appendChild(d)}}catch(x){}}
 function verUpd(){if(typeof pcDirty=='function'&&pcDirty()&&!confirm('Tenés cambios sin guardar en este presupuesto. ¿Actualizar igual?'))return;const b=document.querySelector('#verav button');if(b)b.textContent='Actualizando…';location.reload()}
