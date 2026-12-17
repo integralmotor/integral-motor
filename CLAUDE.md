@@ -37,6 +37,7 @@ App de una rectificadora (presupuestos, órdenes, pagos/caja, cheques, clientes,
 - **App simple**: botón "Consultar precios" (`.svb.q`, abre `rpOpen`; `rpCl` no llama a `ed()` si `svOn()`; `#rpov` en `SVOV` para el botón atrás). Todos los botones de mandar por WhatsApp llevan el logo (`ICW`, `<span class=wai>`).
 - **"Guardar" con letras blancas**: CSS por `onclick` (guardar, save…, …Save(), nroCk, lcOk, ivaOk, valOk, `.pri.sv`), salvo el estado verde `.svok`.
 - **Descargas**: `dlMark` guarda la tanda anterior en `DLM.u`; "↩ Deshacer la última descarga" (`dlLast`/`dlUndo`) en la ventana de `dlAsk` (si no hay `u`, toma la última tanda por hora); aviso si en esa compu no hay carpeta elegida (`pdCan()&&!PDIR`). `rpM`/`rpA` no cuentan como cambio (`DLX`).
+- **Cantidades dentro de los grupos "Juntos en un precio"** (publicado el 17/12/2026): casillero por ítem (`gqIn`/`gqSet`) en repuestos de rectificación (`grpH`, el precio del grupo no cambia), reparaciones de rectificación (`grpRH`: con "Suma de la lista" recalcula `l.i=gSum`; con "Precio a mano" no) y repuestos de taller (`tgrpH` k=='tr', `tlTot`). La mano de obra de taller no tiene cantidad.
 - **Monto en recuadro gris** (#9ea6b0) con el signo $ pegado al número (`amtWrap`/`amtCurI`, lista `AMTI`: nm2, cg_m, ed_m, cm_pm, eg_m, sa_m; también con puntos de miles vía `isMon`). En Cobrar el monto va debajo de "¿Cómo paga?" (`.zamt`).
 
 ## Ideas en charla, NO armar todavía (el usuario dijo "no pases nada, luego lo seguimos trabajando")
